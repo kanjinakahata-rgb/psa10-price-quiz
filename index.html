@@ -260,9 +260,8 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 <script>
 {
 // ===== 設定 =====
-const BGM_VOLUME = 0.15;   // 控えめ（0〜1）
-const BGM_START = 2;       // BGMを流し始める位置（秒）
-const BGM_SCORE = 10;      // この問題数以上正解したらBGM
+const BGM_START = 2;       // ごほうびBGM（big）を流し始める位置（秒）
+const BGM_SCORE = 10;      // この問題数以上正解したら big、未満なら victory
 const TIME_LIMIT = 15;     // 秒
 const MAX_MISS = 3;        // この回数まちがえたら終了（練習モード以外）
 const NEXT_DELAY = 300;    // 回答してから次の問題までの間（ミリ秒）
@@ -279,27 +278,59 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// ===== BGM：同じフォルダの bgm.mp3（手元のクイズだけ。公開サイトには置かない） =====
-const bgm = $('bgm'); bgm.volume = BGM_VOLUME; bgm.loop = true;
-let bgmOk = false, audioUnlocked = false;
-bgm.addEventListener('canplay', () => { bgmOk = true; });
-bgm.preload = 'auto'; bgm.src = 'bgm.mp3';
-// スマホは「タップした瞬間」でないと音を出せないので、スタートを押したときに一度だけ無音で再生して許可を取っておく
-function unlockAudio() {
-  if (audioUnlocked || !bgmOk) return;
-  audioUnlocked = true; bgm.muted = true;
-  bgm.play().then(() => { bgm.pause(); bgm.muted = false; }).catch(() => { bgm.muted = false; audioUnlocked = false; });
+// ===== 音：sound フォルダの mp3（手元のクイズだけ。公開サイトには置かないので、公開版では鳴らない） =====
+//  town：スタート画面／battle_*：ゲーム中（毎回ランダム1曲をループ）／big：10問以上正解／victory：10問未満／click：ボタン
+// 曲ごとの大きさ（無音を除いた平均の音量 dB）。これをもとに、どの曲も同じ大きさに聞こえるよう音量を決める
+const TRACKS = {
+  town: -18.0, victory: -18.2, big: -17.0,
+  battle_rgb: -15.1, battle_gs: -18.4, battle_dp: -15.3, battle_bw2: -11.0,
+  battle_xy: -13.1, battle_sm: -13.7, battle_swsh: -22.4, battle_sv: -16.6,
+};
+const BATTLES = Object.keys(TRACKS).filter(k => k.startsWith('battle_'));
+const MUSIC_LEVEL = -33.5;   // 曲の大きさ（dB）。数字を大きくすると全曲まとめて大きくなる
+const CLICK_DB = -24.4, CLICK_LEVEL = -41.5;   // ボタン音は曲より小さめ
+const volFor = (db, level) => Math.min(1, Math.pow(10, (level - db) / 20));
+const music = $('bgm'); music.loop = true; music.preload = 'auto';
+let curTrack = null, lastBattle = null;
+music.addEventListener('error', () => { curTrack = null; });   // 曲が無い（公開版）ときは何もしない
+function playMusic(name, startAt = 0) {
+  if (curTrack === name && !music.paused) return;
+  curTrack = name;
+  music.pause();
+  music.src = 'sound/' + name + '.mp3';
+  music.volume = volFor(TRACKS[name], MUSIC_LEVEL);
+  if (startAt) {
+    // 途中から流すときは、曲の長さがわかってから位置を合わせる
+    music.addEventListener('loadedmetadata', () => { try { music.currentTime = startAt; } catch (e) {} }, { once: true });
+  }
+  music.play().catch(() => {});   // まだ画面を触っていないと止められる → 最初のタップで再開（下）
 }
-function playBgm() {
-  if (!bgmOk) return;
-  bgm.muted = false;
-  try { bgm.currentTime = BGM_START; } catch (e) {}
-  bgm.play().catch(() => {});
+function playBattle() {
+  const pool = BATTLES.filter(b => b !== lastBattle);
+  lastBattle = pool[Math.floor(Math.random() * pool.length)];
+  playMusic(lastBattle);
 }
-function stopBgm() { bgm.pause(); }
+// ブラウザは画面を触るまで音を出せないので、最初のタップ（キー）で流れるはずだった曲を再開する
+const resumeMusic = () => { if (curTrack && music.paused) music.play().catch(() => {}); };
+document.addEventListener('click', resumeMusic, true);
+document.addEventListener('keydown', resumeMusic, true);
+// ボタン音：連打しても重なって鳴るよう3つを順番に使う
+let clickIdx = 0, clickOk = true;
+const clicks = [0, 1, 2].map(() => {
+  const a = new Audio('sound/click.mp3'); a.preload = 'auto'; a.volume = volFor(CLICK_DB, CLICK_LEVEL);
+  a.addEventListener('error', () => { clickOk = false; });
+  return a;
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || b.disabled || !clickOk) return;
+  const a = clicks[clickIdx++ % clicks.length];
+  try { a.currentTime = 0; } catch (err) {}
+  a.play().catch(() => {});
+}, true);
 
 // 画面の版数（スマホで古いページが残っていないか確認する目印。画面を変えたら更新する）
-const APP_VER = '12/05 19:30';
+const APP_VER = '12/05 20:30';
 
 // ===== 選択肢 =====
 const stepOf = x => x < 10000 ? 100 : x < 100000 ? 1000 : x < 1000000 ? 10000 : 50000;
@@ -347,7 +378,7 @@ function nextCard() { if (!deck.length) deck = shuffle(POOLS[pool].slice()); ret
 function startGame(p, prac) {
   if (p) { pool = p; practice = !!prac; }
   deck = []; qs = []; cur = -1; picks = []; miss = 0;
-  clearTimeout(nextTimer); stopBgm(); unlockAudio();
+  clearTimeout(nextTimer); playBattle();
   $('modeTag').textContent = practice ? `練習モード（トップ${pool}）` : `${pool}モード（${MAX_MISS}ミスで終了）`;
   $('stage').classList.toggle('practice', practice);
   $('quit').hidden = !practice;
@@ -404,7 +435,7 @@ function quit() {
   if (qs.length) finish(); else goHome();
 }
 function goHome() {
-  stopBgm(); closeZoom();
+  playMusic('town'); closeZoom();
   $('quit').hidden = true; $('stage').classList.remove('practice');
   $('end').classList.remove('show'); showPicker(false); $('start').classList.add('show');
 }
@@ -479,8 +510,8 @@ function finish() {
   $('endDeco').innerHTML = deco.map((q, i) => `<div class="gc rc e${i + 1}"><img src="${esc(q.c.img)}" alt=""></div>`).join('');
   $('end').classList.add('show');
   $('end').scrollTop = 0;
-  // 10問以上正解したら、結果発表の画面を開いた瞬間にBGM（2秒目から）
-  if (score >= BGM_SCORE) playBgm();
+  // 結果発表の曲：10問以上正解なら big（2秒目から）、未満なら victory
+  if (score >= BGM_SCORE) playMusic('big', BGM_START); else playMusic('victory');
   // 1行ずつ表示。問題が多いときは間隔を詰める
   revealTimers.forEach(clearTimeout); revealTimers = [];
   const rows = [...$('board').children];
@@ -525,6 +556,7 @@ addEventListener('resize', fit);
 if (window.visualViewport) visualViewport.addEventListener('resize', fit);
 fit();
 setupStart();
+playMusic('town');   // スタート画面の曲（ブラウザに止められたら最初のタップで流れる）
 }
 </script>
 </body>
