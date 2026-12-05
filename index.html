@@ -57,8 +57,10 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .panel.show{display:flex}
 .panel h1{margin:0;font-size:68px;font-weight:900;-webkit-text-stroke:3px #43106e;paint-order:stroke fill;text-shadow:0 6px 0 #43106e}
 .panel p{margin:0;font-size:21px;font-weight:800;line-height:1.6}
-.modes{display:flex;gap:24px}
-.mbtn{width:330px;padding:18px 16px;border:3px solid #fff;border-radius:18px;background:linear-gradient(#ff5f8f,#c8102e);color:#fff;font:900 34px "M PLUS 1p";cursor:pointer;box-shadow:0 6px 0 #7a0a1c}
+.modes{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;max-width:1200px}
+.mbtn.lv1{background:linear-gradient(#4fd8a0,#14946a);box-shadow:0 6px 0 #0b5a40}
+.mbtn.lv2{background:linear-gradient(#ffb547,#e07a00);box-shadow:0 6px 0 #8a4a00}
+.mbtn{width:270px;padding:16px 12px;border:3px solid #fff;border-radius:18px;background:linear-gradient(#ff5f8f,#c8102e);color:#fff;font:900 34px "M PLUS 1p";cursor:pointer;box-shadow:0 6px 0 #7a0a1c}
 .mbtn.alt{background:linear-gradient(#5f7bff,#2a2fb0);box-shadow:0 6px 0 #161a6e}
 .mbtn small{display:block;font-size:14px;font-weight:500;margin-top:6px;opacity:.95}
 .mbtn:disabled{filter:grayscale(1);opacity:.5;cursor:not-allowed}
@@ -129,8 +131,10 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 
   <div class="panel show" id="start">
     <h1>PSA10 相場クイズ</h1>
-    <p>ポケモンカードPSA10の相場を当てよう！ 1問15秒・全5問<br>正解発表は最後にまとめて。全問正解でごほうびBGM♪</p>
+    <p>ポケモンカードPSA10の相場を当てよう！ 1問15秒・全5問<br>正解発表は最後にまとめて。全問正解でごほうびBGM♪<br>難易度を選んでスタート！</p>
     <div class="modes">
+      <button class="mbtn lv1" id="m100">100モード<small id="m100s"></small></button>
+      <button class="mbtn lv2" id="m300">300モード<small id="m300s"></small></button>
       <button class="mbtn" id="m500">500モード<small id="m500s"></small></button>
       <button class="mbtn alt" id="mshowa">昭和通りモード<small id="mshowas"></small></button>
     </div>
@@ -160,8 +164,11 @@ const QUESTIONS = 5;
 const NEXT_DELAY = 900;    // 回答してから次の問題までの間（ミリ秒）
 
 const D = window.QUIZ_DATA || null;
+const TOP = ((D && D.modes && D.modes['500'] && D.modes['500'].cards) || []).slice().sort((a, b) => (a.rank || 0) - (b.rank || 0));
 const MODES = {
-  '500':   { label: '500モード',     cards: (D && D.modes && D.modes['500'] && D.modes['500'].cards) || [] },
+  '100':   { label: '100モード',     cards: TOP.slice(0, 100) },
+  '300':   { label: '300モード',     cards: TOP.slice(0, 300) },
+  '500':   { label: '500モード',     cards: TOP.slice(0, 500) },
   'showa': { label: '昭和通りモード', cards: (D && D.modes && D.modes.showa && D.modes.showa.cards) || [] },
 };
 const $ = id => document.getElementById(id);
@@ -202,10 +209,14 @@ function makeChoices(price) {
 // ===== 進行 =====
 let mode = '500', qs = [], cur = 0, picks = [], timer = null, left = 0, locked = true;
 function setupStart() {
-  const c5 = MODES['500'].cards.length, cs = MODES.showa.cards.length;
-  $('m500s').textContent = c5 ? `スニダンPSA10 売買数トップ${c5}` : 'データなし';
+  const cs = MODES.showa.cards.length;
+  for (const [k, lv] of [['100', 'かんたん'], ['300', 'ふつう'], ['500', 'むずかしい']]) {
+    const n = MODES[k].cards.length;
+    $('m' + k + 's').textContent = n ? `${lv}｜売買数トップ${n}` : 'データなし';
+    $('m' + k).disabled = n < QUESTIONS;
+  }
   $('mshowas').textContent = cs ? `${D.modes.showa.sheet}（${cs}枚）` : 'データなし';
-  $('m500').disabled = c5 < QUESTIONS; $('mshowa').disabled = cs < QUESTIONS;
+  $('mshowa').disabled = cs < QUESTIONS;
   $('mshowa').style.display = cs ? '' : 'none';   // 公開版（500モードのみ）では非表示
   $('datanote').textContent = D ? `データ更新：${D.built}（毎晩0時に自動更新）／ 相場期間 ${D.from}〜${D.to}` : 'データ（data/quiz_data.js）が読み込めませんでした';
 }
@@ -309,6 +320,8 @@ function finish() {
   }, 500 + rows.length * 700 + 300);
 }
 
+$('m100').onclick = () => startGame('100');
+$('m300').onclick = () => startGame('300');
 $('m500').onclick = () => startGame('500');
 $('mshowa').onclick = () => startGame('showa');
 $('again').onclick = () => { bgm.pause(); startGame(); };
