@@ -68,8 +68,6 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .btn{padding:12px 44px;border:3px solid #fff;border-radius:40px;background:linear-gradient(#ff5f8f,#c8102e);color:#fff;font:900 26px "M PLUS 1p";cursor:pointer;box-shadow:0 5px 0 #7a0a1c}
 .btn.sub{background:linear-gradient(#8a7bb0,#4b3a78);box-shadow:0 5px 0 #2a1f48}
 .small{font-size:15px!important;font-weight:500!important;opacity:.9}
-.set{display:flex;gap:18px;align-items:center;font-size:16px;font-weight:800;background:rgba(0,0,0,.25);padding:10px 18px;border-radius:12px}
-.set input[type=range]{width:140px}
 /* 結果発表 */
 #end{justify-content:flex-start;padding:16px 40px;gap:10px;background:linear-gradient(160deg,#3b0f63,#1d0b3a);backdrop-filter:none}
 #end h1{font-size:40px}
@@ -105,7 +103,6 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .portrait .panel p{font-size:22px;padding:0 20px}
 .portrait .modes{flex-direction:column;gap:18px}
 .portrait .mbtn{width:520px}
-.portrait .set{flex-direction:column;gap:10px}
 .portrait #end{padding:24px 20px}
 .portrait .board{width:680px;gap:12px}
 .portrait .row{grid-template-columns:52px 64px minmax(0,1fr);grid-template-areas:"mk img nm" "mk img ans" "ch ch ch";gap:6px 12px;padding:10px 12px}
@@ -137,10 +134,6 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
       <button class="mbtn lv2" id="m300">300モード<small id="m300s"></small></button>
       <button class="mbtn" id="m500">500モード<small id="m500s"></small></button>
       <button class="mbtn alt" id="mshowa">昭和通りモード<small id="mshowas"></small></button>
-    </div>
-    <div class="set">
-      <label>BGM音量 <input type="range" id="vol" min="0" max="100" value="15"> <span id="volv">15%</span></label>
-      <label>BGMファイルを変更 <input type="file" id="bgmfile" accept="audio/*,video/mp4"></label>
     </div>
     <p class="small" id="datanote"></p>
   </div>
@@ -186,9 +179,6 @@ bgm.addEventListener('error', () => {
   srcIdx++; bgm.src = BGM_SOURCES[srcIdx]; bgm.load();
 });
 bgm.preload = 'auto'; bgm.src = BGM_SOURCES[0];
-$('vol').value = Math.round(BGM_VOLUME * 100); $('volv').textContent = $('vol').value + '%';
-$('vol').oninput = e => { bgm.volume = e.target.value / 100; $('volv').textContent = e.target.value + '%'; };
-$('bgmfile').onchange = e => { const f = e.target.files[0]; if (f) { userFile = true; bgm.src = URL.createObjectURL(f); } };
 
 // ===== 選択肢 =====
 function nice(x) {
@@ -315,7 +305,7 @@ function finish() {
     if (score === QUESTIONS) {
       $('endtitle').textContent = '全問正解！おめでとう！';
       try { bgm.currentTime = 0; } catch (e) {}
-      bgm.play().catch(() => { $('endtitle').textContent = '全問正解！（BGMを再生できませんでした）'; });
+      if (bgm.src) bgm.play().catch(() => {});
     }
   }, 500 + rows.length * 700 + 300);
 }
