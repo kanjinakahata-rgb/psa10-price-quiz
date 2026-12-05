@@ -68,6 +68,25 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .btn{padding:12px 44px;border:3px solid #fff;border-radius:40px;background:linear-gradient(#ff5f8f,#c8102e);color:#fff;font:900 26px "M PLUS 1p";cursor:pointer;box-shadow:0 5px 0 #7a0a1c}
 .btn.sub{background:linear-gradient(#8a7bb0,#4b3a78);box-shadow:0 5px 0 #2a1f48}
 .small{font-size:15px!important;font-weight:500!important;opacity:.9}
+/* スタート画面の背景カード（ゲンガー） */
+#start>:not(.gdeco){position:relative;z-index:1}
+.gdeco{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.gdeco::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 42% at 50% 52%,rgba(40,10,70,.6),transparent 100%)}
+.gc{position:absolute;width:210px;aspect-ratio:378/529;border-radius:11px;overflow:hidden;opacity:.62;
+  transform:rotate(var(--r));box-shadow:0 10px 26px rgba(20,0,40,.5)}
+.gc img{width:100%;height:100%;display:block;object-fit:cover}
+.gc::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-60%;width:60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.15) 30%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.15) 70%,transparent);
+  transform:translateX(-100%) skewX(-12deg);animation:shine 6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes shine{0%{transform:translateX(-100%) skewX(-12deg)}22%,100%{transform:translateX(420%) skewX(-12deg)}}
+@media (prefers-reduced-motion:reduce){.gc::after{animation:none;display:none}}
+.g1{left:18px;top:18px;--r:-12deg;--d:0s}
+.g2{left:250px;top:-70px;--r:7deg;--d:2.6s}
+.g3{left:1052px;top:24px;--r:12deg;--d:1.2s}
+.g4{left:820px;top:-80px;--r:-6deg;--d:4.1s}
+.g5{left:-24px;top:440px;--r:9deg;--d:3.3s}
+.g6{left:1076px;top:446px;--r:-10deg;--d:.6s}
+.g7{left:540px;top:540px;--r:4deg;--d:5s}
 /* 結果発表 */
 #end{justify-content:flex-start;padding:16px 40px;gap:10px;background:linear-gradient(160deg,#3b0f63,#1d0b3a);backdrop-filter:none}
 #end h1{font-size:40px}
@@ -103,6 +122,14 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .portrait .panel p{font-size:22px;padding:0 20px}
 .portrait .modes{flex-direction:column;gap:18px}
 .portrait .mbtn{width:520px}
+.portrait .gc{width:220px}
+.portrait .g1{left:-30px;top:24px}
+.portrait .g2{left:250px;top:-90px}
+.portrait .g3{left:520px;top:30px}
+.portrait .g4{left:-90px;top:560px}
+.portrait .g5{left:590px;top:600px}
+.portrait .g6{left:30px;top:1030px}
+.portrait .g7{left:460px;top:1040px}
 .portrait #end{padding:24px 20px}
 .portrait .board{width:680px;gap:12px}
 .portrait .row{grid-template-columns:52px 64px minmax(0,1fr);grid-template-areas:"mk img nm" "mk img ans" "ch ch ch";gap:6px 12px;padding:10px 12px}
@@ -127,6 +154,15 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
   <div class="choices" id="choices"></div>
 
   <div class="panel show" id="start">
+    <div class="gdeco" aria-hidden="true">
+      <div class="gc g1"><img src="img/gengar1.jpg" alt=""></div>
+      <div class="gc g2"><img src="img/gengar2.jpg" alt=""></div>
+      <div class="gc g3"><img src="img/gengar3.jpg" alt=""></div>
+      <div class="gc g4"><img src="img/gengar4.jpg" alt=""></div>
+      <div class="gc g5"><img src="img/gengar5.jpg" alt=""></div>
+      <div class="gc g6"><img src="img/gengar6.jpg" alt=""></div>
+      <div class="gc g7"><img src="img/gengar7.jpg" alt=""></div>
+    </div>
     <h1>PSA10 相場クイズ</h1>
     <p>ポケモンカードPSA10の相場を当てよう！ 1問15秒・全5問<br>正解発表は最後にまとめて。<br>難易度を選んでスタート！</p>
     <div class="modes">
