@@ -62,6 +62,18 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .mbtn.lv2{background:linear-gradient(#ffb547,#e07a00);box-shadow:0 6px 0 #8a4a00}
 .mbtn{width:270px;padding:16px 12px;border:3px solid #fff;border-radius:18px;background:linear-gradient(#ff5f8f,#c8102e);color:#fff;font:900 34px "M PLUS 1p";cursor:pointer;box-shadow:0 6px 0 #7a0a1c}
 .mbtn.alt{background:linear-gradient(#5f7bff,#2a2fb0);box-shadow:0 6px 0 #161a6e}
+.mbtn.back{background:linear-gradient(#8a7bb0,#4b3a78);box-shadow:0 6px 0 #2a1f48}
+.modes[hidden]{display:none}
+/* 残りライフ（3ミスで終了） */
+.dots b{font-size:26px;line-height:18px;color:#e8174a;text-shadow:0 1px 0 #fff}
+.dots b.lost{color:rgba(90,50,130,.28);text-shadow:none}
+.dots .lab{font-size:15px;font-weight:900;color:#3a1060;margin-right:2px;line-height:18px}
+/* 練習モードの「やめる」 */
+.quit{position:absolute;right:26px;top:16px;z-index:1;padding:10px 26px;border:3px solid #fff;border-radius:30px;
+  background:linear-gradient(#8a7bb0,#4b3a78);color:#fff;font:900 24px "M PLUS 1p";cursor:pointer;box-shadow:0 4px 0 #2a1f48}
+.quit[hidden]{display:none}
+.quit:focus-visible{outline:4px solid var(--gold)}
+#stage.practice .banner{right:180px}
 .mbtn small{display:block;font-size:14px;font-weight:500;margin-top:6px;opacity:.95}
 .mbtn:disabled{filter:grayscale(1);opacity:.5;cursor:not-allowed}
 .mbtn:focus-visible,.btn:focus-visible{outline:4px solid var(--gold)}
@@ -99,6 +111,12 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .e3{left:-24px;top:440px;--r:9deg;--d:2.8s}
 .e4{left:1076px;top:446px;--r:-10deg;--d:4s}
 .e5{left:540px;top:540px;--r:4deg;--d:5.2s}
+.e6{left:250px;top:-70px;--r:7deg;--d:2.2s}
+.e7{left:820px;top:-80px;--r:-6deg;--d:3.4s}
+.e8{left:290px;top:430px;--r:-8deg;--d:1s}
+.e9{left:800px;top:410px;--r:10deg;--d:4.6s}
+.e10{left:130px;top:190px;--r:5deg;--d:5.8s}
+.e11{left:950px;top:200px;--r:-7deg;--d:.2s}
 /* 結果発表 */
 #end{justify-content:flex-start;padding:16px 40px;gap:10px;background:transparent;backdrop-filter:none}
 #end h1{font-size:40px}
@@ -152,6 +170,8 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .portrait .panel p{font-size:22px;padding:0 20px}
 .portrait .modes{flex-direction:column;gap:18px}
 .portrait .mbtn{width:520px}
+.portrait .quit{top:20px}
+#stage.portrait.practice .banner{right:26px}
 .portrait .gc{width:220px}
 .portrait .g1{left:-30px;top:24px}
 .portrait .g2{left:250px;top:-90px}
@@ -165,6 +185,12 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .portrait .e3{left:-90px;top:580px}
 .portrait .e4{left:590px;top:620px}
 .portrait .e5{left:250px;top:1050px}
+.portrait .e6{left:250px;top:-90px}
+.portrait .e7{left:-60px;top:300px}
+.portrait .e8{left:560px;top:330px}
+.portrait .e9{left:20px;top:860px}
+.portrait .e10{left:500px;top:880px}
+.portrait .e11{left:260px;top:560px}
 .portrait #end{padding:24px 20px}
 .portrait .board{width:680px;gap:12px}
 .portrait .row{grid-template-columns:52px 64px minmax(0,1fr);grid-template-areas:"mk img nm" "mk img ans" "ch ch ch";gap:6px 12px;padding:10px 12px}
@@ -187,6 +213,7 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
   <div class="qno" id="qno">第1問</div>
   <div class="dots" id="dots"></div>
   <div class="choices" id="choices"></div>
+  <button class="quit" id="quit" hidden>やめる</button>
 
   <div class="panel show" id="start">
     <div class="gdeco" aria-hidden="true">
@@ -199,12 +226,18 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
       <div class="gc g7"><img src="img/gengar7.jpg" alt=""></div>
     </div>
     <h1>PSA10 相場クイズ</h1>
-    <p>ポケモンカードPSA10の相場を当てよう！ 1問15秒・全5問<br>正解発表は最後にまとめて。<br>難易度を選んでスタート！</p>
-    <div class="modes">
+    <p id="intro">ポケモンカードPSA10の相場を当てよう！ 1問15秒<br>3問まちがえたら終了。何問正解できるかな？<br>正解の金額は最後にまとめて発表！</p>
+    <div class="modes" id="mainModes">
       <button class="mbtn lv1" id="m100">100モード<small id="m100s"></small></button>
       <button class="mbtn lv2" id="m300">300モード<small id="m300s"></small></button>
       <button class="mbtn" id="m500">500モード<small id="m500s"></small></button>
-      <button class="mbtn alt" id="mshowa">昭和通りモード<small id="mshowas"></small></button>
+      <button class="mbtn alt" id="mprac">練習モード<small>まちがえても終わらない</small></button>
+    </div>
+    <div class="modes" id="pracModes" hidden>
+      <button class="mbtn lv1" id="p100">練習：トップ100<small>かんたん</small></button>
+      <button class="mbtn lv2" id="p300">練習：トップ300<small>ふつう</small></button>
+      <button class="mbtn" id="p500">練習：トップ500<small>むずかしい</small></button>
+      <button class="mbtn back" id="pback">もどる<small>モード選択へ</small></button>
     </div>
     <p class="small" id="datanote"></p>
   </div>
@@ -227,95 +260,115 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 <script>
 {
 // ===== 設定 =====
-const BGM_URL = "";
 const BGM_VOLUME = 0.15;   // 控えめ（0〜1）
+const BGM_START = 2;       // BGMを流し始める位置（秒）
+const BGM_SCORE = 10;      // この問題数以上正解したらBGM
 const TIME_LIMIT = 15;     // 秒
-const QUESTIONS = 5;
+const MAX_MISS = 3;        // この回数まちがえたら終了（練習モード以外）
 const NEXT_DELAY = 300;    // 回答してから次の問題までの間（ミリ秒）
+const MIN_GAP = 1.25;      // 選択肢どうしの最低の差（1.25倍＝25%）
+const DECO_MAX = 11;       // 結果発表の背景に出す正解カードの最大枚数
 
 const D = window.QUIZ_DATA || null;
 const TOP = ((D && D.modes && D.modes['500'] && D.modes['500'].cards) || []).slice().sort((a, b) => (a.rank || 0) - (b.rank || 0));
-const MODES = {
-  '100':   { label: '100モード',     cards: TOP.slice(0, 100) },
-  '300':   { label: '300モード',     cards: TOP.slice(0, 300) },
-  '500':   { label: '500モード',     cards: TOP.slice(0, 500) },
-  'showa': { label: '昭和通りモード', cards: (D && D.modes && D.modes.showa && D.modes.showa.cards) || [] },
-};
+const POOLS = { '100': TOP.slice(0, 100), '300': TOP.slice(0, 300), '500': TOP.slice(0, 500) };
+const LV = { '100': 'かんたん', '300': 'ふつう', '500': 'むずかしい' };
 const $ = id => document.getElementById(id);
 const yen = n => '¥' + Math.round(n).toLocaleString('ja-JP');
 const rnd = (a, b) => a + Math.random() * (b - a);
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// ===== BGM：同じフォルダの bgm.mp3 を最優先。無ければURL（期限切れあり） =====
-const BGM_SOURCES = ['bgm.mp3', 'bgm.m4a', 'bgm.wav', BGM_URL].filter(Boolean);
+// ===== BGM：同じフォルダの bgm.mp3（手元のクイズだけ。公開サイトには置かない） =====
 const bgm = $('bgm'); bgm.volume = BGM_VOLUME; bgm.loop = true;
-let srcIdx = 0, userFile = false;
-bgm.addEventListener('error', () => {
-  if (userFile || srcIdx >= BGM_SOURCES.length - 1) return;
-  srcIdx++; bgm.src = BGM_SOURCES[srcIdx]; bgm.load();
-});
-bgm.preload = 'auto'; bgm.src = BGM_SOURCES[0];
+let bgmOk = false, audioUnlocked = false;
+bgm.addEventListener('canplay', () => { bgmOk = true; });
+bgm.preload = 'auto'; bgm.src = 'bgm.mp3';
+// スマホは「タップした瞬間」でないと音を出せないので、スタートを押したときに一度だけ無音で再生して許可を取っておく
+function unlockAudio() {
+  if (audioUnlocked || !bgmOk) return;
+  audioUnlocked = true; bgm.muted = true;
+  bgm.play().then(() => { bgm.pause(); bgm.muted = false; }).catch(() => { bgm.muted = false; audioUnlocked = false; });
+}
+function playBgm() {
+  if (!bgmOk) return;
+  bgm.muted = false;
+  try { bgm.currentTime = BGM_START; } catch (e) {}
+  bgm.play().catch(() => {});
+}
+function stopBgm() { bgm.pause(); }
 
 // 画面の版数（スマホで古いページが残っていないか確認する目印。画面を変えたら更新する）
-const APP_VER = '12/05 15:27';
+const APP_VER = '12/05 19:30';
 
 // ===== 選択肢 =====
 const stepOf = x => x < 10000 ? 100 : x < 100000 ? 1000 : x < 1000000 ? 10000 : 50000;
 function nice(x, step = stepOf(x)) {
   return Math.max(step, Math.round(x / step) * step);
 }
-// 既に使った金額と重ならないよう、dir の向きに1刻みずつずらす
-function unique(v, dir, used) {
-  for (let g = 0; used.has(v) && g < 500; g++) {
-    const s = dir > 0 ? stepOf(v) : stepOf(v - 1);
-    if (dir < 0 && v - s <= 0) dir = 1; else v += dir * s;
-  }
-  used.add(v);
-  return v;
-}
+// どの2つの選択肢も MIN_GAP（25%）以上離れているか
+const spread = vals => { const s = vals.slice().sort((a, b) => a - b); return s.every((v, i) => i === 0 || v / s[i - 1] >= MIN_GAP); };
 function makeChoices(price) {
-  const correct = nice(price);
-  const used = new Set([correct]);
-  const pattern = shuffle([[1, 1], [-1, -1], [1, -1]])[0];
-  // 近い択：30〜40%ずらす（同じ側に2つなら 37〜40% と 30〜33% に分ける）
-  // 正解と同じ刻みで丸める（1万・10万円の境目で刻みが粗くなり、2つが同じ金額になるのを防ぐ）
-  // それでも重なったら、30〜33%側の択を正解寄りに1刻みずらす
-  const near = pattern.map((s, i) => unique(nice(correct * (1 + s * (i ? rnd(0.30, 0.33) : rnd(0.37, 0.40))), stepOf(correct)), i ? -s : s, used));
+  const correct = nice(price), st = stepOf(correct);
+  // 近い択
+  //  ・正解に近い側：高い方 +30〜40%（1.30〜1.40倍）／安い方 −30〜40%（0.60〜0.70倍）
+  //  ・同じ側に2つ並ぶときのもう片方：高い方 +75〜95%（1.75〜1.95倍）／安い方 −53〜60%（0.40〜0.47倍）
   // 外れ値：高すぎる(4〜7倍) か 安すぎる(0.08〜0.16倍)
-  const high = Math.random() < 0.5;
-  const out = unique(nice(high ? correct * rnd(4, 7) : correct * rnd(0.08, 0.16)), high ? 1 : -1, used);
-  return [{ v: correct, ok: true }, { v: near[0] }, { v: near[1] }, { v: out }].sort((a, b) => a.v - b.v);
+  const inner = s => s > 0 ? rnd(1.30, 1.40) : rnd(0.60, 0.70);
+  const outer = s => s > 0 ? rnd(1.75, 1.95) : rnd(0.40, 0.47);
+  let vals = null;
+  for (let t = 0; t < 40 && !vals; t++) {
+    const [a, b] = shuffle([[1, 1], [-1, -1], [1, -1]])[0];
+    const r = a === b ? [inner(a), outer(b)] : [inner(a), inner(b)];
+    const high = Math.random() < 0.5;
+    const fine = x => nice(x, Math.min(st, stepOf(x)));   // 正解と択のうち細かい方の刻みで丸める
+    const v = [correct, fine(correct * r[0]), fine(correct * r[1]),nice(high ? correct * rnd(4, 7) : correct * rnd(0.08, 0.16))];
+    if (spread(v)) vals = v;
+  }
+  if (!vals) vals = [correct, nice(correct * 1.35, st), nice(correct * 0.65, st), nice(correct * 5)];
+  return vals.map((v, i) => i ? { v } : { v, ok: true }).sort((a, b) => a.v - b.v);
 }
 
 // ===== 進行 =====
-let mode = '500', qs = [], cur = 0, picks = [], timer = null, left = 0, locked = true;
+// pool：出題範囲（'100'/'300'/'500'）、practice：練習モード（まちがえても終わらない）
+let pool = '500', practice = false, deck = [], qs = [], cur = -1, picks = [], miss = 0;
+let timer = null, nextTimer = null, left = 0, locked = true;
 function setupStart() {
-  const cs = MODES.showa.cards.length;
-  for (const [k, lv] of [['100', 'かんたん'], ['300', 'ふつう'], ['500', 'むずかしい']]) {
-    const n = MODES[k].cards.length;
-    $('m' + k + 's').textContent = n ? `${lv}｜売買数トップ${n}` : 'データなし';
-    $('m' + k).disabled = n < QUESTIONS;
+  for (const k of ['100', '300', '500']) {
+    const n = POOLS[k].length;
+    $('m' + k + 's').textContent = n ? `${LV[k]}｜売買数トップ${n}` : 'データなし';
+    $('m' + k).disabled = $('p' + k).disabled = n < 5;
   }
-  $('mshowas').textContent = cs ? `${D.modes.showa.sheet}（${cs}枚）` : 'データなし';
-  $('mshowa').disabled = cs < QUESTIONS;
-  $('mshowa').style.display = cs ? '' : 'none';   // 公開版（500モードのみ）では非表示
   $('datanote').textContent = (D ? `データ更新：${D.built}（毎晩0時に自動更新）／ 相場期間 ${D.from}〜${D.to}` : 'データ（data/quiz_data.js）が読み込めませんでした') + ` ／ 画面 ver ${APP_VER}`;
 }
-function startGame(m) {
-  mode = m || mode;
-  qs = shuffle(MODES[mode].cards.slice()).slice(0, QUESTIONS).map(c => ({ c, opts: makeChoices(c.price) }));
-  cur = 0; picks = [];
-  bgm.pause(); try { bgm.currentTime = 0; } catch (e) {}
-  $('modeTag').textContent = MODES[mode].label;
+function showPicker(prac) { $('mainModes').hidden = prac; $('pracModes').hidden = !prac; }
+// 同じカードが続けて出ないよう、範囲のカードを全部シャッフルして順に出す（使い切ったら混ぜ直す）
+function nextCard() { if (!deck.length) deck = shuffle(POOLS[pool].slice()); return deck.pop(); }
+function startGame(p, prac) {
+  if (p) { pool = p; practice = !!prac; }
+  deck = []; qs = []; cur = -1; picks = []; miss = 0;
+  clearTimeout(nextTimer); stopBgm(); unlockAudio();
+  $('modeTag').textContent = practice ? `練習モード（トップ${pool}）` : `${pool}モード（${MAX_MISS}ミスで終了）`;
+  $('stage').classList.toggle('practice', practice);
+  $('quit').hidden = !practice;
   $('start').classList.remove('show'); $('end').classList.remove('show');
+  next();
+}
+function next() {
+  cur++;
+  const c = nextCard();
+  qs.push({ c, opts: makeChoices(c.price) });
   show();
+}
+function renderLives() {
+  $('dots').innerHTML = practice ? '' :
+    '<span class="lab">ライフ</span>' + Array.from({ length: MAX_MISS }, (_, i) => `<b class="${i < MAX_MISS - miss ? '' : 'lost'}">♥</b>`).join('');
 }
 function show() {
   const { c, opts } = qs[cur];
   locked = false;
   $('qno').textContent = `第${cur + 1}問`;
-  $('dots').innerHTML = Array.from({ length: QUESTIONS }, (_, i) => `<i class="${i < cur ? 'done' : i === cur ? 'now' : ''}"></i>`).join('');
+  renderLives();
   $('cimg').src = c.img || ''; $('cimg').alt = c.name;
   $('cname').textContent = c.name;
   const box = $('choices'); box.innerHTML = '';
@@ -339,8 +392,21 @@ function tick() {
 function answer(i) {
   if (locked) return; locked = true; clearInterval(timer);
   picks[cur] = i;
+  if (!(i >= 0 && qs[cur].opts[i].ok)) miss++;
+  renderLives();
   [...$('choices').children].forEach((b, j) => { b.disabled = true; b.classList.add(j === i ? 'picked' : 'dim'); });
-  setTimeout(() => { cur++; if (cur < QUESTIONS) show(); else finish(); }, NEXT_DELAY);
+  nextTimer = setTimeout(() => { if (!practice && miss >= MAX_MISS) finish(); else next(); }, NEXT_DELAY);
+}
+// 練習モードの「やめる」：答えた問題までで結果発表（1問も答えていなければモード選択へ）
+function quit() {
+  clearInterval(timer); clearTimeout(nextTimer); locked = true;
+  qs = qs.slice(0, picks.length);
+  if (qs.length) finish(); else goHome();
+}
+function goHome() {
+  stopBgm(); closeZoom();
+  $('quit').hidden = true; $('stage').classList.remove('practice');
+  $('end').classList.remove('show'); showPicker(false); $('start').classList.add('show');
 }
 
 // ===== 値動きグラフ（直近3か月 スニダンPSA10） =====
@@ -389,43 +455,56 @@ $('zoom').addEventListener('click', closeZoom);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('zoom').hidden) closeZoom(); });
 
 // ===== 結果発表（一括） =====
+let revealTimers = [];
 function finish() {
+  clearInterval(timer); clearTimeout(nextTimer); locked = true;
+  $('quit').hidden = true;
   const results = qs.map((q, i) => picks[i] >= 0 && q.opts[picks[i]].ok);
-  const score = results.filter(Boolean).length;
+  const score = results.filter(Boolean).length, n = qs.length;
   $('endtitle').textContent = '結果発表';
   $('endscore').innerHTML = '';
   $('board').innerHTML = qs.map((q, i) => {
     const p = picks[i], mine = p >= 0 ? `${'ABCD'[p]} ${yen(q.opts[p].v)}` : '時間切れ';
     const ci = q.opts.findIndex(o => o.ok);
-    const extra = mode === 'showa' && q.c.snkr ? `<br><span class="small">スニダン成約 ${yen(q.c.snkr)}</span>` : '';
     return `<div class="row">
       <div class="mk ${results[i] ? 'o' : 'x'}" aria-label="${results[i] ? '正解' : '不正解'}">${results[i] ? MARK_O : MARK_X}</div>
       <button class="thumb" data-i="${i}" aria-label="カードを拡大"><img src="${esc(q.c.img || '')}" alt=""></button>
       <div class="nm">第${i + 1}問　${esc(q.c.name)}</div>
-      <div class="ans">あなた：<s>${esc(mine)}</s><br>正解：<b>${'ABCD'[ci]} ${yen(q.opts[ci].v)}</b>${extra}</div>
+      <div class="ans">あなた：${results[i] ? esc(mine) : `<s>${esc(mine)}</s>`}<br>正解：<b>${'ABCD'[ci]} ${yen(q.opts[ci].v)}</b></div>
       ${chartSvg(q.c.chart, q.opts[ci].v)}
     </div>`;
   }).join('');
-  $('endDeco').innerHTML = qs.map((q, i) => q.c.img ? `<div class="gc rc e${i + 1}"><img src="${esc(q.c.img)}" alt=""></div>` : '').join('');
+  // 背景：正解したカード（最大11枚をランダムに）
+  const deco = shuffle(qs.filter((q, i) => results[i] && q.c.img)).slice(0, DECO_MAX);
+  $('endDeco').innerHTML = deco.map((q, i) => `<div class="gc rc e${i + 1}"><img src="${esc(q.c.img)}" alt=""></div>`).join('');
   $('end').classList.add('show');
+  $('end').scrollTop = 0;
+  // 10問以上正解したら、結果発表の画面を開いた瞬間にBGM（2秒目から）
+  if (score >= BGM_SCORE) playBgm();
+  // 1行ずつ表示。問題が多いときは間隔を詰める
+  revealTimers.forEach(clearTimeout); revealTimers = [];
   const rows = [...$('board').children];
-  rows.forEach((r, i) => setTimeout(() => r.classList.add('in'), 500 + i * 700));
-  setTimeout(() => {
-    $('endscore').innerHTML = `<b>${score}</b> / ${QUESTIONS} 問正解`;
-    if (score === QUESTIONS) {
-      $('endtitle').textContent = '全問正解！おめでとう！';
-      try { bgm.currentTime = 0; } catch (e) {}
-      if (bgm.src) bgm.play().catch(() => {});
-    }
-  }, 500 + rows.length * 700 + 300);
+  const gap = n <= 5 ? 700 : Math.max(120, Math.round(3500 / n));
+  rows.forEach((r, i) => revealTimers.push(setTimeout(() => r.classList.add('in'), 500 + i * gap)));
+  revealTimers.push(setTimeout(() => {
+    $('endscore').innerHTML = practice
+      ? `<b>${score}</b> / ${n} 問正解`
+      : `<b>${score}</b> 問正解<span class="small">（${n}問目で${MAX_MISS}ミス）</span>`;
+    if (score >= BGM_SCORE) $('endtitle').textContent = `すごい！${score}問正解！`;
+  }, 500 + rows.length * gap + 300));
 }
 
-$('m100').onclick = () => startGame('100');
-$('m300').onclick = () => startGame('300');
-$('m500').onclick = () => startGame('500');
-$('mshowa').onclick = () => startGame('showa');
-$('again').onclick = () => { bgm.pause(); startGame(); };
-$('home').onclick = () => { bgm.pause(); $('end').classList.remove('show'); $('start').classList.add('show'); };
+$('m100').onclick = () => startGame('100', false);
+$('m300').onclick = () => startGame('300', false);
+$('m500').onclick = () => startGame('500', false);
+$('mprac').onclick = () => showPicker(true);
+$('p100').onclick = () => startGame('100', true);
+$('p300').onclick = () => startGame('300', true);
+$('p500').onclick = () => startGame('500', true);
+$('pback').onclick = () => showPicker(false);
+$('quit').onclick = quit;
+$('again').onclick = () => { revealTimers.forEach(clearTimeout); startGame(); };
+$('home').onclick = () => { revealTimers.forEach(clearTimeout); goHome(); };
 document.addEventListener('keydown', e => {
   const k = e.key.toUpperCase();
   if (!locked && k.length === 1 && 'ABCD1234'.includes(k)) answer('ABCD1234'.indexOf(k) % 4);
