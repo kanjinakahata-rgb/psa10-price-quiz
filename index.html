@@ -50,7 +50,7 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .ch .k{font-size:50px;font-weight:900;width:44px;text-align:center}
 .ch .v{font-variant-numeric:tabular-nums;white-space:nowrap}
 .ch:disabled{cursor:default}
-.ch.picked{background:linear-gradient(#ff7aa2,#c8102e);border-color:#fff;animation:pop .4s}
+.ch.picked{background:linear-gradient(#ff7aa2,#c8102e);border-color:#fff;animation:pop .25s}
 .ch.dim{filter:brightness(.5)}
 @keyframes pop{50%{transform:scale(1.04)}}
 .panel{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:rgba(40,10,70,.6);backdrop-filter:blur(3px);color:#fff;text-align:center}
@@ -190,7 +190,7 @@ const BGM_URL = "";
 const BGM_VOLUME = 0.15;   // 控えめ（0〜1）
 const TIME_LIMIT = 15;     // 秒
 const QUESTIONS = 5;
-const NEXT_DELAY = 900;    // 回答してから次の問題までの間（ミリ秒）
+const NEXT_DELAY = 300;    // 回答してから次の問題までの間（ミリ秒）
 
 const D = window.QUIZ_DATA || null;
 const TOP = ((D && D.modes && D.modes['500'] && D.modes['500'].cards) || []).slice().sort((a, b) => (a.rank || 0) - (b.rank || 0));
