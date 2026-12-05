@@ -85,7 +85,10 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .row .ans b{font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums}
 .row .ans s{opacity:.8}
 .row svg{width:300px;height:78px;display:block;background:rgba(0,0,0,.22);border-radius:8px}
-.endbtns{display:flex;gap:16px;margin-top:4px}
+.endbtns{display:flex;gap:16px;margin:-2px 0 4px;flex:none}
+.endbtns .btn{padding:8px 36px;font-size:24px}
+#end{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.board{flex:none}
 /* スマホ縦向き：720×1280 の縦長ステージに組み替え */
 #stage.portrait{width:720px;height:1280px;
   background:linear-gradient(160deg,transparent 0 55%,rgba(255,255,255,.3) 55% 58%,transparent 58%),linear-gradient(160deg,#ffc6e8 0%,#f2a9e6 30%,#c9a2f3 62%,#f6c9ef 100%)}
@@ -140,8 +143,8 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
   <div class="panel" id="end">
     <h1 id="endtitle">結果発表</h1>
     <div class="score" id="endscore"></div>
-    <div class="board" id="board"></div>
     <div class="endbtns"><button class="btn" id="again">もう一度</button><button class="btn sub" id="home">モード選択へ</button></div>
+    <div class="board" id="board"></div>
   </div>
 </div></div>
 
@@ -315,13 +318,20 @@ document.addEventListener('keydown', e => {
   if (!locked && k.length === 1 && 'ABCD1234'.includes(k)) answer('ABCD1234'.indexOf(k) % 4);
 });
 function fit() {
-  const port = innerHeight > innerWidth;
+  // スマホのブラウザはツールバーの裏まで画面扱いになるので、実際に見えている範囲（visualViewport）に合わせる
+  const vv = window.visualViewport;
+  const vw = vv ? vv.width : innerWidth, vh = vv ? vv.height : innerHeight;
+  const wrap = $('wrap');
+  wrap.style.top = (vv ? vv.offsetTop : 0) + 'px'; wrap.style.height = vh + 'px'; wrap.style.bottom = 'auto';
+  const port = vh > vw;
   $('stage').classList.toggle('portrait', port);
   const W = port ? 720 : 1280, H = port ? 1280 : 720;
-  const s = Math.min(innerWidth / W, innerHeight / H);
+  const s = Math.min(vw / W, vh / H);
   $('stage').style.transform = `translate(-50%,-50%) scale(${s})`;
 }
-addEventListener('resize', fit); fit();
+addEventListener('resize', fit);
+if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+fit();
 setupStart();
 }
 </script>
