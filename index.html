@@ -217,18 +217,30 @@ bgm.addEventListener('error', () => {
 bgm.preload = 'auto'; bgm.src = BGM_SOURCES[0];
 
 // ===== 選択肢 =====
-function nice(x) {
-  const step = x < 10000 ? 100 : x < 100000 ? 1000 : x < 1000000 ? 10000 : 50000;
+const stepOf = x => x < 10000 ? 100 : x < 100000 ? 1000 : x < 1000000 ? 10000 : 50000;
+function nice(x, step = stepOf(x)) {
   return Math.max(step, Math.round(x / step) * step);
+}
+// 既に使った金額と重ならないよう、dir の向きに1刻みずつずらす
+function unique(v, dir, used) {
+  for (let g = 0; used.has(v) && g < 500; g++) {
+    const s = dir > 0 ? stepOf(v) : stepOf(v - 1);
+    if (dir < 0 && v - s <= 0) dir = 1; else v += dir * s;
+  }
+  used.add(v);
+  return v;
 }
 function makeChoices(price) {
   const correct = nice(price);
+  const used = new Set([correct]);
   const pattern = shuffle([[1, 1], [-1, -1], [1, -1]])[0];
   // 近い択：30〜40%ずらす（同じ側に2つなら 37〜40% と 30〜33% に分ける）
-  const near = pattern.map((s, i) => nice(correct * (1 + s * (i ? rnd(0.30, 0.33) : rnd(0.37, 0.40)))));
+  // 正解と同じ刻みで丸める（1万・10万円の境目で刻みが粗くなり、2つが同じ金額になるのを防ぐ）
+  // それでも重なったら、30〜33%側の択を正解寄りに1刻みずらす
+  const near = pattern.map((s, i) => unique(nice(correct * (1 + s * (i ? rnd(0.30, 0.33) : rnd(0.37, 0.40))), stepOf(correct)), i ? -s : s, used));
   // 外れ値：高すぎる(4〜7倍) か 安すぎる(0.08〜0.16倍)
-  const out = nice(Math.random() < 0.5 ? correct * rnd(4, 7) : correct * rnd(0.08, 0.16));
-  if (new Set([correct, ...near, out]).size < 4) near[1] = nice(correct * (pattern[1] > 0 ? 1.36 : 0.66));
+  const high = Math.random() < 0.5;
+  const out = unique(nice(high ? correct * rnd(4, 7) : correct * rnd(0.08, 0.16)), high ? 1 : -1, used);
   return [{ v: correct, ok: true }, { v: near[0] }, { v: near[1] }, { v: out }].sort((a, b) => a.v - b.v);
 }
 
