@@ -257,6 +257,9 @@ bgm.addEventListener('error', () => {
 });
 bgm.preload = 'auto'; bgm.src = BGM_SOURCES[0];
 
+// 画面の版数（スマホで古いページが残っていないか確認する目印。画面を変えたら更新する）
+const APP_VER = '12/05 15:27';
+
 // ===== 選択肢 =====
 const stepOf = x => x < 10000 ? 100 : x < 100000 ? 1000 : x < 1000000 ? 10000 : 50000;
 function nice(x, step = stepOf(x)) {
@@ -297,7 +300,7 @@ function setupStart() {
   $('mshowas').textContent = cs ? `${D.modes.showa.sheet}（${cs}枚）` : 'データなし';
   $('mshowa').disabled = cs < QUESTIONS;
   $('mshowa').style.display = cs ? '' : 'none';   // 公開版（500モードのみ）では非表示
-  $('datanote').textContent = D ? `データ更新：${D.built}（毎晩0時に自動更新）／ 相場期間 ${D.from}〜${D.to}` : 'データ（data/quiz_data.js）が読み込めませんでした';
+  $('datanote').textContent = (D ? `データ更新：${D.built}（毎晩0時に自動更新）／ 相場期間 ${D.from}〜${D.to}` : 'データ（data/quiz_data.js）が読み込めませんでした') + ` ／ 画面 ver ${APP_VER}`;
 }
 function startGame(m) {
   mode = m || mode;
