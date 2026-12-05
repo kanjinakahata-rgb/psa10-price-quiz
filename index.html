@@ -87,17 +87,30 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .g5{left:-24px;top:440px;--r:9deg;--d:3.3s}
 .g6{left:1076px;top:446px;--r:-10deg;--d:.6s}
 .g7{left:540px;top:540px;--r:4deg;--d:5s}
+/* 結果発表の背景：出題された5枚（スニダン画像は正方形の中央にカードがあるので、カード部分だけ切り抜く） */
+#end{z-index:2}
+#endDeco{display:none;z-index:1;background:linear-gradient(160deg,#3b0f63,#1d0b3a)}
+#endDeco::after{display:none}
+#end.show+#endDeco{display:block}
+.gc.rc{opacity:.62}
+.gc.rc img{position:absolute;max-width:none;width:178%;height:127%;left:-39%;top:-13.5%;object-fit:fill}
+.e1{left:18px;top:18px;--r:-12deg;--d:.4s}
+.e2{left:1052px;top:24px;--r:12deg;--d:1.6s}
+.e3{left:-24px;top:440px;--r:9deg;--d:2.8s}
+.e4{left:1076px;top:446px;--r:-10deg;--d:4s}
+.e5{left:540px;top:540px;--r:4deg;--d:5.2s}
 /* 結果発表 */
-#end{justify-content:flex-start;padding:16px 40px;gap:10px;background:linear-gradient(160deg,#3b0f63,#1d0b3a);backdrop-filter:none}
+#end{justify-content:flex-start;padding:16px 40px;gap:10px;background:transparent;backdrop-filter:none}
 #end h1{font-size:40px}
 .score{font-size:30px;font-weight:900;min-height:40px;margin-top:-6px}
 .score b{font-size:44px;color:var(--gold)}
 .board{display:grid;gap:8px;width:1190px}
-.row{display:grid;grid-template-columns:56px 74px minmax(0,1fr) 210px 300px;align-items:center;gap:14px;background:rgba(255,255,255,.12);border-radius:12px;padding:4px 14px;text-align:left;opacity:0;transform:translateX(40px);transition:.45s}
+.row{display:grid;grid-template-columns:56px 74px minmax(0,1fr) 210px 300px;align-items:center;gap:14px;background:rgba(48,20,86,.74);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:4px 14px;text-align:left;opacity:0;transform:translateX(40px);transition:.45s}
 .row.in{opacity:1;transform:none}
 .row .mk{font-size:52px;font-weight:900;line-height:1;text-align:center;opacity:0;transform:scale(2);transition:.35s .25s}
 .row.in .mk{opacity:1;transform:none}
-.mk.o{color:#ff4f7d;-webkit-text-stroke:2px #fff}.mk.x{color:#6f8bff;-webkit-text-stroke:2px #fff}
+.mk.o{color:#ff2448;-webkit-text-stroke:4px #ff2448;text-shadow:0 0 12px rgba(255,36,72,.55)}
+.mk.x{color:#2f86ff;-webkit-text-stroke:4px #2f86ff;text-shadow:0 0 12px rgba(47,134,255,.55)}
 .row img{height:76px;width:74px;object-fit:contain}
 .row .nm{font-size:15px;font-weight:800;line-height:1.35;max-height:62px;overflow:hidden}
 .row .ans{font-size:15px;line-height:1.5}
@@ -107,6 +120,7 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .endbtns{display:flex;gap:16px;margin:-2px 0 4px;flex:none}
 .endbtns .btn{padding:8px 36px;font-size:24px}
 #end{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#end>*{flex:none}
 .board{flex:none}
 /* スマホ縦向き：720×1280 の縦長ステージに組み替え */
 #stage.portrait{width:720px;height:1280px;
@@ -130,6 +144,11 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .portrait .g5{left:590px;top:600px}
 .portrait .g6{left:30px;top:1030px}
 .portrait .g7{left:460px;top:1040px}
+.portrait .e1{left:-30px;top:24px}
+.portrait .e2{left:520px;top:30px}
+.portrait .e3{left:-90px;top:580px}
+.portrait .e4{left:590px;top:620px}
+.portrait .e5{left:250px;top:1050px}
 .portrait #end{padding:24px 20px}
 .portrait .board{width:680px;gap:12px}
 .portrait .row{grid-template-columns:52px 64px minmax(0,1fr);grid-template-areas:"mk img nm" "mk img ans" "ch ch ch";gap:6px 12px;padding:10px 12px}
@@ -179,6 +198,7 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
     <div class="endbtns"><button class="btn" id="again">もう一度</button><button class="btn sub" id="home">モード選択へ</button></div>
     <div class="board" id="board"></div>
   </div>
+  <div class="gdeco" id="endDeco" aria-hidden="true"></div>
 </div></div>
 
 <audio id="bgm" preload="none"></audio>
@@ -345,6 +365,7 @@ function finish() {
       ${chartSvg(q.c.chart, q.opts[ci].v)}
     </div>`;
   }).join('');
+  $('endDeco').innerHTML = qs.map((q, i) => q.c.img ? `<div class="gc rc e${i + 1}"><img src="${esc(q.c.img)}" alt=""></div>` : '').join('');
   $('end').classList.add('show');
   const rows = [...$('board').children];
   rows.forEach((r, i) => setTimeout(() => r.classList.add('in'), 500 + i * 700));
