@@ -64,6 +64,11 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .mbtn.alt{background:linear-gradient(#5f7bff,#2a2fb0);box-shadow:0 6px 0 #161a6e}
 .mbtn.back{background:linear-gradient(#8a7bb0,#4b3a78);box-shadow:0 6px 0 #2a1f48}
 .modes[hidden]{display:none}
+/* ピカチュウモード */
+#mainModes{max-width:900px}
+.mbtn.pika{background:linear-gradient(#ffe45c,#f0b400);color:#4a2c00;box-shadow:0 6px 0 #9a6a00}
+.mbtn.pika small{color:#4a2c00}
+#mpika{font-size:28px;white-space:nowrap}
 /* 残りライフ（3ミスで終了） */
 .dots b{font-size:26px;line-height:18px;color:#e8174a;text-shadow:0 1px 0 #fff}
 .dots b.lost{color:rgba(90,50,130,.28);text-shadow:none}
@@ -231,7 +236,13 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
       <button class="mbtn lv1" id="m100">100モード<small id="m100s"></small></button>
       <button class="mbtn lv2" id="m300">300モード<small id="m300s"></small></button>
       <button class="mbtn" id="m500">500モード<small id="m500s"></small></button>
+      <button class="mbtn pika" id="mpika">ピカチュウモード<small id="mpikas">トップ100・300から選ぶ</small></button>
       <button class="mbtn alt" id="mprac">練習モード<small>まちがえても終わらない</small></button>
+    </div>
+    <div class="modes" id="pikaModes" hidden>
+      <button class="mbtn pika" id="k100">ピカチュウ100<small id="k100s"></small></button>
+      <button class="mbtn pika" id="k300">ピカチュウ300<small id="k300s"></small></button>
+      <button class="mbtn back" id="kback">もどる<small>モード選択へ</small></button>
     </div>
     <div class="modes" id="pracModes" hidden>
       <button class="mbtn lv1" id="p100">練習：トップ100<small>かんたん</small></button>
@@ -270,7 +281,9 @@ const DECO_MAX = 11;       // 結果発表の背景に出す正解カードの�
 
 const D = window.QUIZ_DATA || null;
 const TOP = ((D && D.modes && D.modes['500'] && D.modes['500'].cards) || []).slice().sort((a, b) => (a.rank || 0) - (b.rank || 0));
-const POOLS = { '100': TOP.slice(0, 100), '300': TOP.slice(0, 300), '500': TOP.slice(0, 500) };
+const PIKA = ((D && D.modes && D.modes.pika && D.modes.pika.cards) || []).slice().sort((a, b) => (a.rank || 0) - (b.rank || 0));
+const POOLS = { '100': TOP.slice(0, 100), '300': TOP.slice(0, 300), '500': TOP.slice(0, 500), k100: PIKA.slice(0, 100), k300: PIKA.slice(0, 300) };
+const modeName = p => p[0] === 'k' ? 'ピカチュウ' + p.slice(1) : p;   // k100 → ピカチュウ100
 const LV = { '100': 'かんたん', '300': 'ふつう', '500': 'むずかしい' };
 const $ = id => document.getElementById(id);
 const yen = n => '¥' + Math.round(n).toLocaleString('ja-JP');
@@ -330,7 +343,7 @@ document.addEventListener('click', e => {
 }, true);
 
 // 画面の版数（スマホで古いページが残っていないか確認する目印。画面を変えたら更新する）
-const APP_VER = '12/05 21:00';
+const APP_VER = '12/06 ピカチュウ';
 
 // ===== 選択肢 =====
 const stepOf = x => x < 10000 ? 100 : x < 100000 ? 1000 : x < 1000000 ? 10000 : 50000;
@@ -370,16 +383,23 @@ function setupStart() {
     $('m' + k + 's').textContent = n ? `${LV[k]}｜売買数トップ${n}` : 'データなし';
     $('m' + k).disabled = $('p' + k).disabled = n < 5;
   }
+  for (const k of ['100', '300']) {
+    const n = POOLS['k' + k].length;
+    $('k' + k + 's').textContent = n ? `売買数トップ${n}` : 'データなし';
+    $('k' + k).disabled = n < 5;
+  }
+  $('mpika').disabled = POOLS.k100.length < 5;
   $('datanote').textContent = (D ? `データ更新：${D.built}（毎晩0時に自動更新）／ 相場期間 ${D.from}〜${D.to}` : 'データ（data/quiz_data.js）が読み込めませんでした') + ` ／ 画面 ver ${APP_VER}` + (SND.credit ? ` ／ ${SND.credit}` : '');
 }
-function showPicker(prac) { $('mainModes').hidden = prac; $('pracModes').hidden = !prac; }
+// which：'main'（モード選択）／'prac'（練習の範囲）／'pika'（ピカチュウの範囲）
+function showPicker(which) { $('mainModes').hidden = which !== 'main'; $('pracModes').hidden = which !== 'prac'; $('pikaModes').hidden = which !== 'pika'; }
 // 同じカードが続けて出ないよう、範囲のカードを全部シャッフルして順に出す（使い切ったら混ぜ直す）
 function nextCard() { if (!deck.length) deck = shuffle(POOLS[pool].slice()); return deck.pop(); }
 function startGame(p, prac) {
   if (p) { pool = p; practice = !!prac; }
   deck = []; qs = []; cur = -1; picks = []; miss = 0;
   clearTimeout(nextTimer); playBattle();
-  $('modeTag').textContent = practice ? `練習モード（トップ${pool}）` : `${pool}モード（${MAX_MISS}ミスで終了）`;
+  $('modeTag').textContent = practice ? `練習モード（トップ${pool}）` : `${modeName(pool)}モード（${MAX_MISS}ミスで終了）`;
   $('stage').classList.toggle('practice', practice);
   $('quit').hidden = !practice;
   $('start').classList.remove('show'); $('end').classList.remove('show');
@@ -437,7 +457,7 @@ function quit() {
 function goHome() {
   playMusic(SND.town); closeZoom();
   $('quit').hidden = true; $('stage').classList.remove('practice');
-  $('end').classList.remove('show'); showPicker(false); $('start').classList.add('show');
+  $('end').classList.remove('show'); showPicker('main'); $('start').classList.add('show');
 }
 
 // ===== 値動きグラフ（直近3か月 スニダンPSA10） =====
@@ -528,11 +548,15 @@ function finish() {
 $('m100').onclick = () => startGame('100', false);
 $('m300').onclick = () => startGame('300', false);
 $('m500').onclick = () => startGame('500', false);
-$('mprac').onclick = () => showPicker(true);
+$('mprac').onclick = () => showPicker('prac');
+$('mpika').onclick = () => showPicker('pika');
+$('k100').onclick = () => startGame('k100', false);
+$('k300').onclick = () => startGame('k300', false);
+$('kback').onclick = () => showPicker('main');
 $('p100').onclick = () => startGame('100', true);
 $('p300').onclick = () => startGame('300', true);
 $('p500').onclick = () => startGame('500', true);
-$('pback').onclick = () => showPicker(false);
+$('pback').onclick = () => showPicker('main');
 $('quit').onclick = quit;
 $('again').onclick = () => { revealTimers.forEach(clearTimeout); startGame(); };
 $('home').onclick = () => { revealTimers.forEach(clearTimeout); goHome(); };
