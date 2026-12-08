@@ -139,7 +139,7 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .thumb{padding:0;border:0;background:none;cursor:zoom-in;border-radius:6px;transition:transform .15s}
 .thumb:hover{transform:scale(1.08)}
 .thumb:focus-visible{outline:3px solid var(--gold)}
-.zoom{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+.zoom{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   background:rgba(12,4,28,.86);backdrop-filter:blur(4px);cursor:zoom-out;animation:zin .2s}
 .zoom[hidden]{display:none}
 @keyframes zin{from{opacity:0}}
@@ -202,243 +202,6 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
 .portrait .row .mk{grid-area:mk}.portrait .row .thumb{grid-area:img}.portrait .row .nm{grid-area:nm}.portrait .row .ans{grid-area:ans}
 .portrait .row svg{grid-area:ch;width:100%}
 .portrait .row .ans b{font-size:20px}
-/* ===== ここから演出（社内版・オフライン版と同じ） ===== */
-.best{font-size:22px;font-weight:900;color:#fff;min-height:30px}
-.best b{color:var(--gold)}
-/* ===== 結果発表：スロット風（1問ずつ金額のドラムが止まって◯✕） ===== */
-.row .qbox{display:grid;place-items:center;width:46px;height:46px;margin:0 auto;border-radius:10px;background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.55);font-size:26px;color:#fff;line-height:1}
-.row .mk.stamp{animation:stamp .34s cubic-bezier(.2,1.7,.4,1)}
-@keyframes stamp{0%{transform:scale(3) rotate(-14deg);opacity:0}100%{transform:none;opacity:1}}
-.row .drum{font-variant-numeric:tabular-nums}
-.row .drum.roll{color:#fff;text-shadow:0 0 10px #fff,0 0 2px #fff}
-.row.hit{background:rgba(110,62,18,.82);border-color:rgba(255,207,58,.9);box-shadow:0 0 18px rgba(255,207,58,.4);animation:hitflash .5s}
-@keyframes hitflash{0%{background:rgba(255,230,130,.95);box-shadow:0 0 40px rgba(255,220,90,.9)}}
-.row.hit.fever{animation:hitflash .5s,feverglow 1.2s}
-@keyframes feverglow{0%,100%{box-shadow:0 0 18px rgba(255,207,58,.4)}30%{box-shadow:0 0 40px rgba(255,90,140,.9),0 0 0 3px #ff5f8f}}
-.row.miss{background:rgba(26,18,52,.84)}
-.row.miss .nm,.row.miss .thumb{opacity:.65}
-#scoreNum{display:inline-block}
-#scoreNum.pop{animation:numpop .32s}
-@keyframes numpop{50%{transform:scale(1.6);color:#fff}}
-.combo{display:inline-block;margin-left:16px;padding:2px 16px;border-radius:22px;font-size:24px;font-weight:900;vertical-align:middle;border:2px solid #fff}
-.combo:empty{display:none}
-.combo.bump{animation:cbump .3s}
-@keyframes cbump{50%{transform:scale(1.35)}}
-.combo.l1{background:#ffcf3a;color:#4a2c00}
-.combo.l2{background:linear-gradient(#ffb547,#e07a00);color:#fff}
-.combo.l3{background:linear-gradient(#ff5f8f,#c8102e);color:#fff;box-shadow:0 0 18px #ff5f8f}
-.combo.l4{background:linear-gradient(90deg,#ff5f8f,#ffcf3a,#5fd38a,#5fa8ff,#b57cff,#ff5f8f);background-size:200% 100%;color:#fff;box-shadow:0 0 24px #fff;animation:cbump .3s,rainbow 1.2s linear infinite}
-@keyframes rainbow{to{background-position:200% 0}}
-.skip{position:absolute;right:24px;bottom:20px;z-index:3;padding:8px 26px;border:2px solid #fff;border-radius:24px;background:rgba(20,6,40,.75);color:#fff;font:900 20px "M PLUS 1p";cursor:pointer}
-.skip[hidden]{display:none}
-.skip:focus-visible{outline:3px solid var(--gold)}
-/* 結果の下に出す称号バッジ */
-.rbadge{display:inline-block;padding:0 12px;border-radius:8px;font:900 italic 22px/1.4 "M PLUS 1p";color:#fff;border:2px solid #fff;background:var(--rc);vertical-align:middle}
-.rbname{font-weight:900;color:#fff;margin-left:8px}
-/* ===== 称号の発表 ===== */
-.rare{--rc:#b9bccb;position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-  background:radial-gradient(circle at 50% 48%,rgba(70,24,120,.94),rgba(8,2,20,.98) 70%);color:#fff;cursor:pointer;overflow:hidden;animation:zin .3s}
-.rare[hidden]{display:none}
-.rk-c{--rc:#9ea3b8}.rk-u{--rc:#3fbf74}.rk-r{--rc:#3f8cff}.rk-rr{--rc:#a463ff}.rk-sr{--rc:#f0b400}.rk-sar{--rc:#ff4fb8}.rk-ur{--rc:#ffd000}
-.rare>*{position:relative;z-index:1}
-.rare .rbeam{position:absolute;z-index:0;left:50%;top:48%;width:2000px;height:2000px;margin:-1000px 0 0 -1000px;
-  background:repeating-conic-gradient(var(--rc) 0 5deg,transparent 5deg 15deg);opacity:0;transition:opacity .8s;
-  -webkit-mask:radial-gradient(circle,#000 8%,transparent 55%);mask:radial-gradient(circle,#000 8%,transparent 55%);animation:spin 16s linear infinite}
-.rare.lit .rbeam{opacity:.35}
-@keyframes spin{to{transform:rotate(360deg)}}
-/* めくった後の背景：虹色の光（まん中が白く光る）。SR 以上は全開、それより下は控えめ */
-.rare::before{content:"";position:absolute;z-index:0;left:50%;top:48%;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;pointer-events:none;opacity:0;transition:opacity .5s;
-  background:radial-gradient(circle,#fff 0 3%,rgba(255,255,255,.6) 8%,transparent 20%),
-    conic-gradient(#ff3b6b,#ff9a1f,#ffe11f,#3bff6b,#1fd2ff,#3b6bff,#d03bff,#ff3b6b);
-  -webkit-mask:radial-gradient(circle,#000 10%,rgba(0,0,0,.6) 28%,transparent 48%);mask:radial-gradient(circle,#000 10%,rgba(0,0,0,.6) 28%,transparent 48%);
-  animation:spin 40s linear infinite reverse}
-.rare.lit::before{opacity:.4}
-.rare.big.lit::before{opacity:1}
-.rare.lit .rbeam{background:repeating-conic-gradient(var(--rc) 0 5deg,transparent 5deg 10deg,rgba(255,255,255,.8) 10deg 12deg,transparent 12deg 17deg)}
-.rare.big.lit .rbeam{background:repeating-conic-gradient(rgba(255,255,255,.9) 0 2.5deg,transparent 2.5deg 10deg);opacity:.55}
-.rare.lit .rhead,.rare.lit .rnext,.rare.lit .rtap{text-shadow:0 2px 8px rgba(0,0,0,.9),0 0 3px #000}
-.rhead{margin:0;font-size:30px;font-weight:900;letter-spacing:6px}
-/* パックとカードを置く台（カードはパックの中＝うしろに入っている） */
-.rstage{--ph:490px;--cy:64px;width:360px;height:var(--ph)}
-.rcardw{position:absolute;z-index:1;left:15px;top:25px;width:330px;height:440px;transform:translateY(12px);opacity:0}
-.rcardw.up{opacity:1;animation:remerge 1s cubic-bezier(.3,1.1,.5,1) forwards}
-@keyframes remerge{0%{transform:translateY(12px)}45%{transform:translateY(-105px)}100%{transform:none}}
-.rcard{width:100%;height:100%;perspective:1400px}
-/* ===== 称号パック ===== */
-.rpack{position:absolute;z-index:2;inset:0;touch-action:none;cursor:grab;outline:none;
-  --foil:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.5) 44%,transparent 58%),
-         repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 14px,transparent 14px 28px),
-         linear-gradient(165deg,#241a63 0%,#5b33c9 34%,#d04fb0 68%,#ffae4a 100%)}
-.rpack.idle{animation:rfloat 2.4s ease-in-out infinite}
-@keyframes rfloat{50%{transform:translateY(-8px)}}
-.rpack:focus-visible{outline:4px solid #fff;outline-offset:6px;border-radius:12px}
-.rptop,.rpbody{position:absolute;left:0;right:0;background:var(--foil);background-size:100% var(--ph);filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
-/* 上と下はギザギザの封（ふう） */
-.rptop{top:0;height:var(--cy);background-position:0 0;
-  -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 8px repeat-x,linear-gradient(#000 0 0) 0 8px/100% calc(100% - 8px) no-repeat;
-          mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 8px repeat-x,linear-gradient(#000 0 0) 0 8px/100% calc(100% - 8px) no-repeat}
-.rptop::before,.rpbody::before{content:"";position:absolute;left:0;right:0;height:26px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 3px,rgba(0,0,0,.18) 3px 6px)}
-.rptop::before{top:0}
-.rpbody{top:var(--cy);bottom:0;background-position:0 calc(-1 * var(--cy));overflow:hidden;
-  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 8px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 8px) no-repeat;
-          mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 8px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 8px) no-repeat}
-.rpbody::before{bottom:0}
-.rpbody::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-60%;width:60%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.1) 30%,rgba(255,255,255,.45) 50%,rgba(255,255,255,.1) 70%,transparent);
-  transform:translateX(-100%) skewX(-12deg);animation:shine 2.8s ease-in-out infinite}
-.rplogo{position:absolute;inset:26px 0 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
-.rplogo small{font-size:18px;font-weight:800;letter-spacing:3px;opacity:.9}
-.rplogo b{font:900 italic 54px/1.1 "M PLUS 1p";color:#fff;-webkit-text-stroke:2px #3a1670;paint-order:stroke fill;text-shadow:0 4px 0 #3a1670,0 0 24px rgba(255,255,255,.5)}
-.rpstar{font-size:150px;line-height:1;color:#ffd84a;text-shadow:0 0 30px #ffd84a,0 6px 0 #b8741a;animation:rstar 3s ease-in-out infinite}
-@keyframes rstar{50%{transform:scale(1.08) rotate(8deg)}}
-/* 切り取り線：なぞった所がレア度の色で光る（光の色が予告） */
-.rcut{position:absolute;z-index:3;left:12px;right:12px;top:var(--cy);border-top:3px dashed rgba(255,255,255,.8);transform:translateY(-1.5px);pointer-events:none}
-.rcut i{position:absolute;top:-6px;left:0;width:0;height:9px;border-radius:5px;background:#fff;box-shadow:0 0 10px 3px var(--rc),0 0 28px 8px var(--rc)}
-.rare.big .rcut i{box-shadow:0 0 12px 5px var(--rc),0 0 40px 16px var(--rc),0 -30px 60px 10px var(--rc)}
-.rhint{position:absolute;z-index:4;top:calc(var(--cy) - 20px);left:6%;width:40px;height:40px;border-radius:50%;pointer-events:none;
-  background:rgba(255,255,255,.9);box-shadow:0 0 0 8px rgba(255,255,255,.3),0 0 20px #fff;animation:rhint 1.8s ease-in-out infinite}
-@keyframes rhint{0%{left:4%;opacity:0;transform:scale(1.3)}15%{opacity:1;transform:scale(1)}75%{left:84%;opacity:1}100%{left:88%;opacity:0}}
-.rare.big .rstage.rumble{animation:rshake .5s linear infinite}
-/* 開けた瞬間：切り口から光がはじける → 上の部分が飛んでいく → パックが下に落ちてカードが出てくる */
-.rpack::before{content:"";position:absolute;z-index:5;left:-20%;right:-20%;top:calc(var(--cy) - 60px);height:120px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(closest-side,#fff,var(--rc) 45%,transparent);opacity:0}
-.rpack.torn::before{animation:rburst .9s ease-out}
-@keyframes rburst{0%{opacity:0;transform:scaleY(.2)}25%{opacity:1;transform:scaleY(1.3)}100%{opacity:0;transform:translateY(-40px) scaleY(2.6)}}
-.rpack.torn .rcut,.rpack.torn .rhint,.rpack.touch .rhint{display:none}
-.rptop.fly{transition:transform .7s cubic-bezier(.25,.6,.4,1),opacity .7s ease-in;transform:translate(var(--fx),-260px) rotate(var(--fr));opacity:0}
-.rpack.drop{transition:transform .8s cubic-bezier(.55,0,.85,.4),opacity .8s ease-in;transform:translateY(115%);opacity:0;pointer-events:none}
-.rcard>div{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
-.rback{display:grid;place-items:center;font-size:170px;font-weight:900;color:rgba(255,255,255,.9);background:linear-gradient(160deg,#5a2fa0,#1d0b3a);border:6px solid #fff;box-shadow:0 0 30px var(--rc)}
-/* めくる前：カード全体がふるえて、裏面がレア度の色でじわっと光る（めくる動きとぶつからないよう、ふるえは外側・光は裏面に分ける） */
-.rcard.shake{animation:rshake 1s ease-in}
-.rcard.shake .rback{animation:rglow 1s ease-in forwards}
-.rcard.shake.slow,.rcard.shake.slow .rback{animation-duration:1.5s}
-@keyframes rshake{20%,40%,60%,80%{transform:translateX(-5px) rotate(-1.5deg)}30%,50%,70%,90%{transform:translateX(5px) rotate(1.5deg)}}
-@keyframes rglow{0%{box-shadow:0 0 10px var(--rc)}100%{box-shadow:0 0 90px var(--rc),0 0 0 6px var(--rc)}}
-.rfront{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;
-  background:linear-gradient(160deg,#2b1250,#120626);border:8px solid var(--rc);box-shadow:0 0 60px var(--rc),inset 0 0 50px rgba(255,255,255,.07)}
-.rcard.open .rback{transform:rotateY(-180deg)}
-.rcard.open .rfront{transform:none}
-.rfront::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-60%;width:60%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.12) 30%,rgba(255,255,255,.6) 50%,rgba(255,255,255,.12) 70%,transparent);
-  transform:translateX(-100%) skewX(-12deg);animation:shine 2.6s ease-in-out infinite .8s}
-.rare.rk-sar .rfront,.rare.rk-ur .rfront{border-color:transparent;
-  background:linear-gradient(160deg,#2b1250,#120626) padding-box,linear-gradient(135deg,#ff5f8f,#ffcf3a,#5fd38a,#5fa8ff,#b57cff,#ff5f8f) border-box}
-.rlv{font:900 italic 118px/1 "M PLUS 1p";color:var(--rc);-webkit-text-stroke:3px #fff;paint-order:stroke fill;text-shadow:0 0 34px var(--rc)}
-.rare.rk-ur .rlv,.rare.rk-sar .rlv{background:linear-gradient(90deg,#ff5f8f,#ffcf3a,#5fd38a,#5fa8ff,#b57cff,#ff5f8f);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #fff;animation:rainbow 1.6s linear infinite}
-.rname{font-size:40px;font-weight:900;text-align:center;line-height:1.2;padding:0 14px}
-.rsc{font-size:22px;font-weight:800;opacity:.9}
-.rnext{margin:0;min-height:34px;font-size:24px;font-weight:800}
-.rnext b{color:var(--gold)}
-.rtap{margin:0;font-size:16px;opacity:.75;animation:blink 1.4s ease-in-out infinite}
-@keyframes blink{50%{opacity:.25}}
-.rconf{position:absolute!important;inset:0;z-index:2!important;pointer-events:none}
-.rconf i{position:absolute;top:-24px;width:12px;height:18px;border-radius:2px;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(800px) rotate(720deg)}}
-.portrait .rstage{--ph:626px;--cy:80px;width:460px}
-.portrait .rcardw{left:20px;top:33px;width:420px;height:560px}
-.portrait .rplogo b{font-size:68px}
-.portrait .rpstar{font-size:190px}
-.portrait .rplogo small{font-size:22px}
-.portrait .rlv{font-size:140px}
-.portrait .rnext{font-size:24px;padding:0 20px;text-align:center}
-.portrait .rconf i{animation-name:fallp}
-@keyframes fallp{to{transform:translateY(1340px) rotate(720deg)}}
-@media (prefers-reduced-motion:reduce){.rare .rbeam,.rconf,.rfront::after,.rpbody::after,.rhint{display:none}.rpack.idle,.rpstar{animation:none}}
-/* ===== ゲーム中：連続正解の盛り上がり ===== */
-/* 「○問継続」バッジ：黒い板に金の文字（パチンコの継続風）。続くほどふちの光が強くなる */
-.gcombo{position:absolute;left:350px;top:664px;padding:2px 22px 4px;border-radius:12px;font:900 30px/1.2 "M PLUS 1p";white-space:nowrap;
-  background:linear-gradient(#2a0d45,#0d0418);border:3px solid #ffd84a;box-shadow:0 0 10px rgba(255,200,0,.6)}
-.gcombo:empty{display:none}
-.gcombo span{background:linear-gradient(180deg,#fffbe0 0%,#ffe066 32%,#c27a12 52%,#ffd24a 70%,#fff4b0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 0 #4a1f00)}
-.gcombo.l2{border-color:#ffb020;box-shadow:0 0 16px #ff9a00}
-.gcombo.l3{border-color:#ff4f6b;box-shadow:0 0 20px #ff2d55,0 0 0 2px #ffd84a}
-.gcombo.l4{border-color:transparent;background:linear-gradient(#2a0d45,#0d0418) padding-box,linear-gradient(90deg,#ff5f8f,#ffcf3a,#5fd38a,#5fa8ff,#b57cff,#ff5f8f) 0 0/200% 100% border-box;
-  box-shadow:0 0 26px #fff;animation:rainbow 1.2s linear infinite}
-.gcombo.bump{animation:gbump .35s}
-.gcombo.l4.bump{animation:gbump .35s,rainbow 1.2s linear infinite}
-@keyframes gbump{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:none}}
-.portrait .gcombo{left:350px;top:716px}
-/* 画面のふちが、連続正解の数に合わせて光る（黄 → オレンジ → 赤 → 虹） */
-.heat{position:absolute;inset:0;pointer-events:none;border-radius:2px;opacity:0;transition:opacity .4s}
-.heat.h1,.heat.h2,.heat.h3,.heat.h4{opacity:1;animation:hpulse 1.1s ease-in-out infinite}
-.heat.h1{box-shadow:inset 0 0 0 6px #ffcf3a,inset 0 0 40px 10px rgba(255,207,58,.9)}
-.heat.h2{box-shadow:inset 0 0 0 8px #ff9a1a,inset 0 0 60px 18px rgba(255,140,0,.9)}
-.heat.h3{box-shadow:inset 0 0 0 10px #ff2d55,inset 0 0 80px 26px rgba(255,40,80,.9)}
-.heat.h4{box-shadow:inset 0 0 0 12px #ff5fd0,inset 0 0 90px 30px #ff5fd0;animation:hpulse .8s ease-in-out infinite,hhue 1.6s linear infinite}
-@keyframes hpulse{50%{opacity:.55}}
-@keyframes hhue{to{filter:hue-rotate(360deg)}}
-.heat.ouch{opacity:1;box-shadow:inset 0 0 80px 26px rgba(220,0,30,.75);animation:hout .6s ease-out forwards}
-@keyframes hout{to{opacity:0}}
-#stage.shake{animation:sshake .35s}
-@keyframes sshake{20%,60%{translate:-8px 0}40%,80%{translate:8px 0}}
-/* まちがえたとき：ハートが割れる */
-.dots b.brk{animation:hbrk .6s ease-out}
-@keyframes hbrk{0%{transform:scale(1.6);color:#e8174a}30%{transform:scale(1.8) rotate(-15deg)}100%{transform:scale(1)}}
-/* 5・10・15…問継続のときは、虹色の光がはじけて金の「継続」がドンと出る（パチンコの継続風） */
-.cutin{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:3;opacity:0;overflow:hidden}
-.cutin::before{content:"";position:absolute;left:50%;top:50%;width:1800px;height:1800px;margin:-900px 0 0 -900px;   /* 虹の光（まん中が白く光る） */
-  background:radial-gradient(circle,#fff 0 4%,rgba(255,255,255,.85) 9%,transparent 26%),
-    repeating-conic-gradient(rgba(255,255,255,.75) 0 2deg,transparent 2deg 9deg),
-    conic-gradient(#ff3b6b,#ff9a1f,#ffe11f,#3bff6b,#1fd2ff,#3b6bff,#d03bff,#ff3b6b);
-  -webkit-mask:radial-gradient(circle,#000 18%,transparent 42%);mask:radial-gradient(circle,#000 18%,transparent 42%)}
-.cutin.go::before{animation:kzburst 1.4s ease-out}
-.cutin.rb::before{animation:kzburst 1.4s ease-out,hhue 1.4s linear}
-@keyframes kzburst{0%{transform:scale(.2) rotate(0)}20%{transform:scale(1) rotate(25deg)}100%{transform:scale(1.15) rotate(70deg)}}
-.cutin b{position:relative;display:flex;flex-direction:column;align-items:center;white-space:nowrap;font:900 150px/1.05 "M PLUS 1p";letter-spacing:.04em;
-  filter:drop-shadow(0 6px 0 #5a2a00) drop-shadow(0 0 18px rgba(255,210,60,.9))}
-.cutin b>span{background:linear-gradient(180deg,#fffbe0 0%,#ffe066 30%,#c27a12 50%,#ffd24a 66%,#fff4b0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  -webkit-text-stroke:4px #3a1400;paint-order:stroke fill}
-.cutin b>.kn{font-size:58px;letter-spacing:.06em;-webkit-text-stroke-width:3px}
-.cutin.go{animation:kzfade 1.4s ease-out}
-.cutin.go b{animation:kzslam 1.4s cubic-bezier(.2,.9,.3,1)}
-@keyframes kzfade{0%{opacity:0}6%{opacity:1}78%{opacity:1}100%{opacity:0}}
-@keyframes kzslam{0%{transform:scale(2.6)}14%{transform:scale(.9)}22%{transform:scale(1.06)}30%{transform:scale(1)}100%{transform:scale(1.08)}}
-.portrait .cutin b{font-size:170px}
-.portrait .cutin b>.kn{font-size:64px}
-/* ===== 起動演出：カードシャッフル（ページを開いたとき。裏向きカードが集まる → シャッフル → 扇 → めくる → 背景の位置へ飛んでいく） ===== */
-.boot{position:absolute;inset:0;z-index:8;overflow:hidden;cursor:pointer}
-.boot[hidden]{display:none}
-.boot.out{transition:opacity .45s;opacity:0;pointer-events:none}
-.boot .bbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#4a1a7a,#12051f 75%);transition:opacity .6s}
-.boot.clear .bbg{opacity:0}
-.boot .bc{position:absolute;left:50%;top:50%;width:190px;height:266px;margin:-133px 0 0 -95px;perspective:1200px;
-  transition:transform .45s cubic-bezier(.3,.8,.3,1),opacity .6s}
-.boot .bf{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
-.boot .bc.open .bf{transform:rotateY(180deg)}
-.boot .bk,.boot .bfr{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.55)}
-.boot .bk{display:flex;flex-direction:column;align-items:center;justify-content:center;border:6px solid #fff;
-  background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.2),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 12px,transparent 12px 24px),linear-gradient(160deg,#6a38c0,#2a0f5a)}
-.boot .bk b{font:900 100px/1 "M PLUS 1p";color:#ffd84a;text-shadow:0 0 22px #ffd84a,0 5px 0 #b8741a}
-.boot .bk small{margin-top:10px;color:#fff;font:900 20px/1 "M PLUS 1p";letter-spacing:3px}
-.boot .bfr{transform:rotateY(180deg);background:#222}
-.boot .bfr img{width:100%;height:100%;object-fit:cover;display:block}
-.boot .bfr::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-60%;width:60%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.2) 30%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.2) 70%,transparent);transform:translateX(-100%) skewX(-12deg)}
-.boot .bc.open .bfr::after{animation:btglare .7s .2s ease-out}
-@keyframes btglare{to{transform:translateX(420%) skewX(-12deg)}}
-.boot .bskip{position:absolute;right:22px;bottom:16px;color:rgba(255,255,255,.65);font-weight:800;font-size:17px;transition:opacity .3s}
-.boot.clear .bskip{opacity:0}
-/* 演出が終わったとき：スタート画面のタイトルとボタンがポンポンと出てくる */
-#start.hidegc .gdeco{visibility:hidden}
-#start.arrive>h1{animation:bthpop .6s cubic-bezier(.2,1.4,.4,1) both}
-#start.arrive>:not(.gdeco):not(h1){animation:btup .5s .15s both}
-#start.arrive .mbtn{animation:btup .45s both;animation-delay:calc(.25s + var(--i,0) * .07s)}
-#start.arrive:not(.nogc) .gc{animation:btgc .6s both}
-@keyframes bthpop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
-@keyframes btup{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:none}}
-@keyframes btgc{0%{opacity:0;transform:rotate(var(--r)) scale(.7)}100%{opacity:.62;transform:rotate(var(--r))}}
-/* ===== UR だけ：パックが虹色になって勝手にふるえる（確定演出） ===== */
-.rare.god{background:radial-gradient(circle at 50% 48%,rgba(120,40,140,.95),rgba(8,2,20,.98) 70%)}
-.rare.god .rbeam{opacity:.5;background:repeating-conic-gradient(#ff5f8f 0 4deg,transparent 4deg 9deg,#ffcf3a 9deg 13deg,transparent 13deg 18deg,#5fa8ff 18deg 22deg,transparent 22deg 30deg)}
-.rare.god .rpack{--foil:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.7) 44%,transparent 58%),
-   repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 14px,transparent 14px 28px),
-   linear-gradient(165deg,#ff5f8f,#ffcf3a 25%,#5fd38a 50%,#5fa8ff 75%,#b57cff)}
-.rare.god .rpack .rptop,.rare.god .rpack .rpbody{animation:hhue 2s linear infinite}
-.rare.god:not(.opened) .rstage{animation:rshake .45s linear infinite}
-.rare.god:not(.opened) .rhead{color:#ffcf3a;animation:blink .6s ease-in-out infinite}
-.rare.god .rcut i{background:linear-gradient(90deg,#ff5f8f,#ffcf3a,#5fd38a,#5fa8ff,#b57cff)}
 </style>
 </head>
 <body>
@@ -454,11 +217,8 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
   </div>
   <div class="qno" id="qno">第1問</div>
   <div class="dots" id="dots"></div>
-  <div class="gcombo" id="gcombo" aria-live="polite"></div>
   <div class="choices" id="choices"></div>
   <button class="quit" id="quit" hidden>やめる</button>
-  <div class="heat" id="heat" aria-hidden="true"></div>
-  <div class="cutin" id="cutin" aria-hidden="true"><b id="cutinTxt"></b></div>
 
   <div class="panel show" id="start">
     <div class="gdeco" aria-hidden="true">
@@ -495,39 +255,15 @@ html,body{margin:0;height:100%;background:#1b1030;overflow:hidden;font-family:"M
   <div class="panel" id="end">
     <h1 id="endtitle">結果発表</h1>
     <div class="score" id="endscore"></div>
-    <div class="best" id="endbest"></div>
     <div class="endbtns"><button class="btn" id="again">もう一度</button><button class="btn sub" id="home">モード選択へ</button></div>
     <div class="board" id="board"></div>
   </div>
   <div class="gdeco" id="endDeco" aria-hidden="true"></div>
-  <button class="skip" id="skip" type="button" hidden>スキップ ▶▶</button>
-  <div class="rare" id="rare" hidden role="dialog" aria-label="称号の発表">
-    <div class="rbeam" aria-hidden="true"></div>
-    <div class="rconf" id="rconf" aria-hidden="true"></div>
-    <p class="rhead" id="rhead">今回の称号は…</p>
-    <div class="rstage" id="rstage">
-      <div class="rcardw" id="rcardw"><div class="rcard" id="rcard">
-        <div class="rback">？</div>
-        <div class="rfront"><div class="rlv" id="rlv"></div><div class="rname" id="rname"></div><div class="rsc" id="rsc"></div></div>
-      </div></div>
-      <div class="rpack" id="rpack" tabindex="0" aria-label="称号パック。なぞるか、Enterで開ける">
-        <div class="rptop" id="rptop"></div>
-        <div class="rpbody">
-          <div class="rplogo"><small>PSA10 相場クイズ</small><b>称号パック</b><span class="rpstar">★</span><small>1枚入り</small></div>
-        </div>
-        <div class="rcut"><i id="rcutFill"></i></div>
-        <div class="rhint" id="rhint" aria-hidden="true"></div>
-      </div>
-    </div>
-    <p class="rnext" id="rnext"></p>
-    <p class="rtap" id="rtap" hidden>タップで結果を見る</p>
-  </div>
   <div class="zoom" id="zoom" hidden role="dialog" aria-label="カード拡大">
     <div class="gc zc"><img id="zimg" alt=""></div>
     <p id="zname"></p>
     <button class="btn sub" id="zclose">閉じる</button>
   </div>
-  <div class="boot" id="boot" hidden aria-hidden="true"></div>
 </div></div>
 
 <audio id="bgm" preload="none"></audio>
@@ -607,7 +343,7 @@ document.addEventListener('click', e => {
 }, true);
 
 // 画面の版数（スマホで古いページが残っていないか確認する目印。画面を変えたら更新する）
-const APP_VER = '12/08 継続演出＋起動演出';
+const APP_VER = '12/06 ピカチュウ';
 
 // ===== 選択肢 =====
 const stepOf = x => x < 10000 ? 100 : x < 100000 ? 1000 : x < 1000000 ? 10000 : 50000;
@@ -662,7 +398,7 @@ function nextCard() { if (!deck.length) deck = shuffle(POOLS[pool].slice()); ret
 function startGame(p, prac) {
   if (p) { pool = p; practice = !!prac; }
   deck = []; qs = []; cur = -1; picks = []; miss = 0;
-  clearTimeout(nextTimer); stopReveal(); closeRare(); resetHeat(); playBattle();
+  clearTimeout(nextTimer); playBattle();
   $('modeTag').textContent = practice ? `練習モード（トップ${pool}）` : `${modeName(pool)}モード（${MAX_MISS}ミスで終了）`;
   $('stage').classList.toggle('practice', practice);
   $('quit').hidden = !practice;
@@ -707,9 +443,8 @@ function tick() {
 function answer(i) {
   if (locked) return; locked = true; clearInterval(timer);
   picks[cur] = i;
-  const good = i >= 0 && !!qs[cur].opts[i].ok;
-  if (!good) miss++;
-  renderLives(); judged(good);
+  if (!(i >= 0 && qs[cur].opts[i].ok)) miss++;
+  renderLives();
   [...$('choices').children].forEach((b, j) => { b.disabled = true; b.classList.add(j === i ? 'picked' : 'dim'); });
   nextTimer = setTimeout(() => { if (!practice && miss >= MAX_MISS) finish(); else next(); }, NEXT_DELAY);
 }
@@ -720,7 +455,6 @@ function quit() {
   if (qs.length) finish(); else goHome();
 }
 function goHome() {
-  stopReveal(); closeRare(); resetHeat();
   playMusic(SND.town); closeZoom();
   $('quit').hidden = true; $('stage').classList.remove('practice');
   $('end').classList.remove('show'); showPicker('main'); $('start').classList.add('show');
@@ -769,298 +503,47 @@ function openZoom(q) {
 function closeZoom() { $('zoom').hidden = true; }
 $('board').addEventListener('click', e => { const t = e.target.closest('.thumb'); if (t) openZoom(qs[+t.dataset.i]); });
 $('zoom').addEventListener('click', closeZoom);
-document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  if (!$('rare').hidden) { if ($('rcard').classList.contains('open')) closeRare(); }
-  else if (!$('zoom').hidden) closeZoom();
-});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('zoom').hidden) closeZoom(); });
 
-// ===== 結果発表（スロット風に1問ずつ開ける → 最後に称号をレア度で発表） =====
-// 称号：3ミスで終わるモードの正解数で決まる（練習モードは出さない）。数字はここで調整できる
-const RARITY = [
-  { min: 22, lv: 'UR',  name: 'PSA10の神',          cls: 'rk-ur'  },
-  { min: 16, lv: 'SAR', name: '相場の鬼',            cls: 'rk-sar' },
-  { min: 12, lv: 'SR',  name: '相場師',              cls: 'rk-sr'  },
-  { min: 8,  lv: 'RR',  name: '相場読み',            cls: 'rk-rr'  },
-  { min: 5,  lv: 'R',   name: '目利き',              cls: 'rk-r'   },
-  { min: 2,  lv: 'U',   name: '見習い鑑定士',        cls: 'rk-u'   },
-  { min: 0,  lv: 'C',   name: '駆け出しコレクター',  cls: 'rk-c'   },
-];
-const rarityIdx = s => RARITY.findIndex(r => s >= r.min);
-let revealTimers = [], revealIvs = [], revealSkip = null, rareTimers = [];
-function stopReveal() {
-  revealTimers.forEach(clearTimeout); revealIvs.forEach(clearInterval);
-  revealTimers = []; revealIvs = []; revealSkip = null; $('skip').hidden = true;
-}
-const restartAnim = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
-
-// ===== 効果音（音のファイルは使わず、その場で音を作る） =====
-const FX = (() => {
-  let ctx = null, out = null;
-  const init = () => {
-    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
-    const C = window.AudioContext || window.webkitAudioContext;
-    if (!C) return;
-    ctx = new C(); out = ctx.createGain(); out.gain.value = 0.22; out.connect(ctx.destination);
-  };
-  addEventListener('pointerdown', init, true); addEventListener('keydown', init, true);
-  const ok = () => ctx && ctx.state === 'running';
-  // 1音：周波数 f から f2 へ、dur 秒
-  const tone = (f, at, dur, type, vol, f2) => {
-    if (!ok()) return;
-    const t = ctx.currentTime + (at || 0), o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
-    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.5, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.02);
-  };
-  // ザッ・ビリッという音（雑音をフィルターに通す）
-  const noise = (at, dur, vol, fa, fb) => {
-    if (!ok()) return;
-    const t = ctx.currentTime + (at || 0), n = Math.floor(ctx.sampleRate * dur), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-    s.buffer = buf; f.type = 'bandpass'; f.Q.value = 1.2;
-    f.frequency.setValueAtTime(fa, t); f.frequency.exponentialRampToValueAtTime(fb, t + dur);
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    s.connect(f); f.connect(g); g.connect(out); s.start(t); s.stop(t + dur);
-  };
-  const note = k => 440 * Math.pow(2, (k - 9) / 12);   // k=0 がド（C4）
-  const arp = (keys, gap, dur, type, vol) => keys.forEach((k, i) => tone(note(k), i * gap, dur, type, vol));
-  return {
-    tick: () => tone(1500 + Math.random() * 500, 0, 0.03, 'square', 0.06),                    // ドラムが回る音
-    hit: s => { const up = Math.min(s, 12); arp([12 + up, 19 + up], 0.06, 0.25, 'triangle', 0.45); },   // ◯ のハンコ（連続するほど音が上がる）
-    miss: () => { tone(180, 0, 0.28, 'sawtooth', 0.25, 70); noise(0, 0.12, 0.3, 400, 120); },   // ✕ のハンコ
-    combo: s => { const up = Math.min(s, 15); arp([7 + up, 12 + up, 16 + up, 19 + up], 0.05, 0.22, 'square', 0.18); },   // 連続正解
-    ouch: () => { tone(330, 0, 0.16, 'square', 0.25, 160); tone(200, 0.13, 0.32, 'square', 0.25, 70); },   // まちがえた（ハートが割れる）
-    cut: () => noise(0, 0.08, 0.12, 2500, 3500),                                               // なぞっている
-    tear: () => { noise(0, 0.32, 0.8, 4500, 700); tone(900, 0.02, 0.25, 'sine', 0.15, 1800); },  // パックを破る
-    rumble: () => { tone(55, 0, 1.4, 'sawtooth', 0.18, 90); tone(880, 0.2, 1.2, 'sine', 0.08, 1760); },  // UR の予告
-    reveal: idx => {   // カードがめくれた（レア度が高いほど豪華）
-      if (idx <= 0) { arp([0, 4, 7, 12, 16, 19, 24, 28], 0.07, 0.5, 'triangle', 0.4); arp([12, 16, 19, 24], 0.0, 1.6, 'sine', 0.18); }
-      else if (idx <= 2) { arp([0, 4, 7, 12, 16, 19], 0.07, 0.45, 'triangle', 0.4); }
-      else if (idx <= 4) { arp([0, 4, 7, 12], 0.07, 0.35, 'triangle', 0.35); }
-      else arp([7, 12], 0.08, 0.3, 'triangle', 0.3);
-    },
-    fanfare: () => { arp([7, 7, 7, 12], 0.12, 0.25, 'square', 0.16); arp([12, 16, 19, 24], 0.0, 1.2, 'triangle', 0.25); setTimeout(() => arp([16, 19, 24], 0.0, 1.2, 'triangle', 0.25), 520); },
-    roll: () => tone(1100 + Math.random() * 300, 0, 0.04, 'square', 0.07),
-  };
-})();
-
-// ===== ゲーム中の連続正解（ライフが減らなかった＝正解。練習モードは正解かどうかを最後まで見せないので出さない） =====
-let gStreak = 0;
-function resetHeat() { gStreak = 0; $('gcombo').textContent = ''; $('gcombo').className = 'gcombo'; $('heat').className = 'heat'; $('cutin').className = 'cutin'; }
-function judged(good) {
-  if (practice) return;
-  if (!good) {
-    gStreak = 0; $('gcombo').textContent = ''; $('gcombo').className = 'gcombo';
-    $('heat').className = 'heat'; restartAnim($('heat'), 'ouch'); restartAnim($('stage'), 'shake'); FX.ouch();
-    const lost = $('dots').querySelectorAll('b.lost'); if (lost.length) restartAnim(lost[0], 'brk');
-    return;
-  }
-  gStreak++;
-  const lv = gStreak >= 12 ? 4 : gStreak >= 8 ? 3 : gStreak >= 5 ? 2 : gStreak >= 3 ? 1 : 0;
-  $('heat').className = 'heat' + (lv ? ' h' + lv : '');
-  if (gStreak >= 3) {
-    $('gcombo').innerHTML = `<span>${gStreak}問継続</span>`;
-    $('gcombo').className = 'gcombo l' + lv; restartAnim($('gcombo'), 'bump');
-    FX.combo(gStreak);
-  }
-  if (gStreak % 5 === 0) {   // 5・10・15… は大きな文字が画面を横切る
-    $('cutinTxt').innerHTML = `<span class="kn">${gStreak}問</span><span>継続</span>` + (gStreak >= 10 ? '<span class="kn">止まらない！！</span>' : '');
-    $('cutin').className = 'cutin' + (gStreak >= 10 ? ' rb' : '');
-    restartAnim($('cutin'), 'go');
-  }
-}
-
+// ===== 結果発表（一括） =====
+let revealTimers = [];
 function finish() {
   clearInterval(timer); clearTimeout(nextTimer); locked = true;
-  stopReveal(); closeRare(); resetHeat();
   $('quit').hidden = true;
-  // オフライン版・社内版と同じ形（opts：金額／ok：正解の番号／pick：選んだ番号、時間切れは -1）にそろえる
-  const items = qs.map((q, i) => ({ name: q.c.name, img: q.c.img, chart: q.c.chart, opts: q.opts.map(o => o.v),
-    ok: q.opts.findIndex(o => o.ok), pick: picks[i] >= 0 ? picks[i] : -1 }));
-  const okOf = it => it.pick === it.ok;
-  const score = items.filter(okOf).length, n = items.length;
+  const results = qs.map((q, i) => picks[i] >= 0 && q.opts[picks[i]].ok);
+  const score = results.filter(Boolean).length, n = qs.length;
   $('endtitle').textContent = '結果発表';
-  $('endscore').innerHTML = '<b id="scoreNum">0</b> 問正解<span class="combo" id="combo"></span>';
-  $('endbest').innerHTML = '';
-  $('board').innerHTML = items.map((it, i) => {
-    const good = okOf(it), mine = it.pick >= 0 ? `${'ABCD'[it.pick]} ${yen(it.opts[it.pick])}` : '時間切れ';
+  $('endscore').innerHTML = '';
+  $('board').innerHTML = qs.map((q, i) => {
+    const p = picks[i], mine = p >= 0 ? `${'ABCD'[p]} ${yen(q.opts[p].v)}` : '時間切れ';
+    const ci = q.opts.findIndex(o => o.ok);
     return `<div class="row">
-      <div class="mk ${good ? 'o' : 'x'}" aria-label="${good ? '正解' : '不正解'}"><span class="qbox">？</span></div>
-      <button class="thumb" data-i="${i}" aria-label="カードを拡大"><img src="${esc(it.img || '')}" alt=""></button>
-      <div class="nm">第${i + 1}問　${esc(it.name)}</div>
-      <div class="ans">あなた：${good ? esc(mine) : `<s>${esc(mine)}</s>`}<br>正解：<b>${'ABCD'[it.ok]} <span class="drum">¥ ？？？</span></b></div>
-      ${chartSvg(it.chart, it.opts[it.ok])}
+      <div class="mk ${results[i] ? 'o' : 'x'}" aria-label="${results[i] ? '正解' : '不正解'}">${results[i] ? MARK_O : MARK_X}</div>
+      <button class="thumb" data-i="${i}" aria-label="カードを拡大"><img src="${esc(q.c.img || '')}" alt=""></button>
+      <div class="nm">第${i + 1}問　${esc(q.c.name)}</div>
+      <div class="ans">あなた：${results[i] ? esc(mine) : `<s>${esc(mine)}</s>`}<br>正解：<b>${'ABCD'[ci]} ${yen(q.opts[ci].v)}</b></div>
+      ${chartSvg(q.c.chart, q.opts[ci].v)}
     </div>`;
   }).join('');
   // 背景：正解したカード（最大11枚をランダムに）
-  const deco = shuffle(items.filter(it => okOf(it) && it.img)).slice(0, DECO_MAX);
-  $('endDeco').innerHTML = deco.map((it, i) => `<div class="gc rc e${i + 1}"><img src="${esc(it.img)}" alt=""></div>`).join('');
+  const deco = shuffle(qs.filter((q, i) => results[i] && q.c.img)).slice(0, DECO_MAX);
+  $('endDeco').innerHTML = deco.map((q, i) => `<div class="gc rc e${i + 1}"><img src="${esc(q.c.img)}" alt=""></div>`).join('');
   $('end').classList.add('show');
   $('end').scrollTop = 0;
   // 結果発表の曲：10問以上正解なら big（2秒目から）、未満なら victory
   if (score >= BGM_SCORE) playMusic(SND.big, SND.bigStart || 0); else playMusic(SND.victory);
-
-  const rows = [...$('board').children], stamped = rows.map(() => false);
-  let got = 0, streak = 0, maxStreak = 0, next = 0;
-  const at = (ms, f) => revealTimers.push(setTimeout(f, ms));
-  const keepVisible = r => {   // 開けている行が見えるように結果画面をスクロール
-    const e = $('end'), bottom = r.offsetTop + r.offsetHeight + 16;
-    if (bottom > e.scrollTop + e.clientHeight) e.scrollTo({ top: bottom - e.clientHeight, behavior: 'smooth' });
-  };
-  const counter = () => {   // 上の「○問正解」と「○問継続」のバッジ
-    const num = $('scoreNum'), cb = $('combo');
-    if (!num) return;
-    if (num.textContent !== String(got)) { num.textContent = got; restartAnim(num, 'pop'); }
-    cb.className = 'combo' + (streak >= 10 ? ' l4' : streak >= 6 ? ' l3' : streak >= 4 ? ' l2' : streak >= 2 ? ' l1' : '');
-    cb.textContent = streak >= 2 ? `${streak}問継続！` : '';
-    if (streak >= 2) restartAnim(cb, 'bump');
-  };
-  const stamp = (i, fast) => {   // 金額を止めて、◯✕のハンコを押す
-    if (stamped[i]) return;
-    stamped[i] = true;
-    const it = items[i], r = rows[i], good = okOf(it), drum = r.querySelector('.drum'), mk = r.querySelector('.mk');
-    drum.textContent = yen(it.opts[it.ok]); drum.classList.remove('roll');
-    mk.innerHTML = good ? MARK_O : MARK_X;
-    r.classList.add('in', good ? 'hit' : 'miss');
-    if (good) { got++; streak++; maxStreak = Math.max(maxStreak, streak); } else streak = 0;
-    if (fast) return;
-    restartAnim(mk, 'stamp');
-    if (good && streak >= 3) restartAnim(r, 'fever');
-    counter(); if (good) FX.hit(streak); else FX.miss(); keepVisible(r);
-  };
-  const open = () => {   // 次の1問：行を出して、金額のドラムを回す
-    if (next >= rows.length) return done();
-    const i = next++, r = rows[i], it = items[i], drum = r.querySelector('.drum');
-    const gap = Math.max(170, 520 - i * 60);   // はじめは少しためて、だんだん速く
-    r.classList.add('in'); keepVisible(r);
-    drum.classList.add('roll');
-    const d = String(Math.round(it.opts[it.ok])).length, base = Math.pow(10, d - 1);
-    let k = 0;
-    const iv = setInterval(() => { drum.textContent = yen(base * (1 + Math.floor(Math.random() * 9)) + Math.floor(Math.random() * base)); if (k++ % 2 === 0) FX.tick(); }, 50);
-    revealIvs.push(iv);
-    at(Math.round(gap * 0.7), () => { clearInterval(iv); stamp(i); at(Math.round(gap * 0.3) + (streak >= 3 ? 50 : 0), open); });
-  };
-  const done = () => {
-    stopReveal();
-    $('endscore').innerHTML = (practice
+  // 1行ずつ表示。問題が多いときは間隔を詰める
+  revealTimers.forEach(clearTimeout); revealTimers = [];
+  const rows = [...$('board').children];
+  const gap = n <= 5 ? 700 : Math.max(120, Math.round(3500 / n));
+  rows.forEach((r, i) => revealTimers.push(setTimeout(() => r.classList.add('in'), 500 + i * gap)));
+  revealTimers.push(setTimeout(() => {
+    $('endscore').innerHTML = practice
       ? `<b>${score}</b> / ${n} 問正解`
-      : `<b>${score}</b> 問正解<span class="small">（${n}問目で${MAX_MISS}ミス）</span>`)
-      + (maxStreak >= 2 ? `<span class="small">　最大${maxStreak}問継続</span>` : '');
+      : `<b>${score}</b> 問正解<span class="small">（${n}問目で${MAX_MISS}ミス）</span>`;
     if (score >= BGM_SCORE) $('endtitle').textContent = `すごい！${score}問正解！`;
-    const rk = practice ? null : RARITY[rarityIdx(score)];   // 練習モードは称号なし
-    $('endbest').innerHTML = rk ? `<span class="rbadge ${rk.cls}">${rk.lv}</span><span class="rbname">${rk.name}</span>` : '';
-    if (rk) at(450, () => showRare(score));
-  };
-  revealSkip = () => { stopReveal(); rows.forEach((_, i) => stamp(i, true)); streak = 0; done(); $('end').scrollTop = 0; };
-  $('skip').hidden = false;
-  at(250, open);
+  }, 500 + rows.length * gap + 300));
 }
-$('skip').onclick = () => { if (revealSkip) revealSkip(); };
-
-// ===== 称号の発表（パックを指でなぞって開ける → カードが出てくる → めくるとレア度） =====
-let packState = '', rareInfo = null, cutX0 = null, cutMoved = false, cutRect = null, cutA = 0, cutSnd = 0;
-const rareAt = (ms, f) => rareTimers.push(setTimeout(f, ms));
-const setCut = (a, b) => { const f = $('rcutFill'); f.style.left = a * 100 + '%'; f.style.width = Math.max(0, b - a) * 100 + '%'; };
-function showRare(score) {
-  const idx = rarityIdx(score), rk = RARITY[idx], up = RARITY[idx - 1];
-  const big = idx <= 2;   // SR 以上は派手に
-  rareTimers.forEach(clearTimeout); rareTimers = [];
-  rareInfo = { score, up, big, idx };
-  const el = $('rare');
-  el.className = 'rare ' + rk.cls + (big ? ' big' : '') + (idx === 0 ? ' god' : '');   // UR はパックが虹色（確定演出）
-  $('rcard').className = 'rcard' + (big ? ' slow' : '');
-  $('rcardw').className = 'rcardw';
-  $('rpack').className = 'rpack idle';
-  $('rptop').className = 'rptop';
-  $('rstage').classList.remove('rumble');
-  $('rcutFill').style.transition = 'none'; setCut(0, 0);
-  $('rlv').textContent = rk.lv; $('rname').textContent = rk.name; $('rsc').textContent = `${score}問正解`;
-  $('rname').style.fontSize = rk.name.length > 6 ? '31px' : '';   // 長い称号は1行に収める
-  $('rhead').textContent = idx === 0 ? '…パックの様子がおかしい！？' : '称号パックを開けよう！';
-  if (idx === 0) FX.rumble();
-  $('rnext').textContent = '← 線を なぞって開封 →'; $('rtap').hidden = true; $('rconf').innerHTML = '';
-  el.hidden = false;
-  packState = 'wait';
-  try { $('rpack').focus({ preventScroll: true }); } catch (e) {}
-}
-// なぞらずにタップ（または Enter）したときは、線が自動で切れていく
-function autoCut() {
-  if (packState !== 'wait') return;
-  packState = 'cutting';
-  $('rpack').classList.add('touch');
-  const f = $('rcutFill');
-  f.style.transition = 'none'; setCut(0, 0); void f.offsetWidth;
-  f.style.transition = 'width .4s ease-in'; setCut(0, 1);
-  if (rareInfo.big) $('rstage').classList.add('rumble');
-  rareAt(420, () => tearPack(1));
-}
-function tearPack(dir) {
-  if (packState !== 'wait' && packState !== 'cutting') return;
-  packState = 'torn'; cutX0 = null;
-  const { score, up, big, idx } = rareInfo, el = $('rare'), p = $('rpack');
-  $('rcutFill').style.transition = 'none'; setCut(0, 1);
-  $('rstage').classList.remove('rumble'); el.classList.add('opened');
-  FX.tear();
-  p.classList.remove('idle'); p.classList.add('torn');
-  const t = $('rptop');
-  t.style.setProperty('--fx', dir * 170 + 'px'); t.style.setProperty('--fr', dir * 26 + 'deg');
-  t.classList.add('fly');
-  $('rhead').textContent = '今回の称号は…'; $('rnext').textContent = '';
-  rareAt(250, () => $('rcardw').classList.add('up'));
-  rareAt(500, () => p.classList.add('drop'));
-  rareAt(1250, () => restartAnim($('rcard'), 'shake'));   // めくる前：レア度の色でじわっと光る（予告）
-  rareAt(1250 + (big ? 1500 : 1000), () => {
-    $('rcard').classList.add('open'); el.classList.add('lit');
-    FX.reveal(idx);
-    if (big) $('rconf').innerHTML = Array.from({ length: 46 }, (_, i) =>
-      `<i style="left:${Math.random() * 100}%;animation-delay:${(Math.random() * 1.6).toFixed(2)}s;animation-duration:${(2.2 + Math.random() * 1.6).toFixed(2)}s;background:${['#ffcf3a', '#ff5f8f', '#5fa8ff', '#5fd38a', '#fff', '#b57cff'][i % 6]}"></i>`).join('');
-    $('rnext').innerHTML = up ? `次の <b>${up.lv}「${up.name}」</b>まで あと <b>${up.min - score}</b> 問！` : '最高ランク到達！';
-    $('rtap').hidden = false;
-  });
-}
-(() => {
-  const rp = $('rpack');
-  rp.addEventListener('pointerdown', e => {
-    if (packState !== 'wait') return;
-    e.preventDefault();
-    cutRect = rp.querySelector('.rcut').getBoundingClientRect();
-    cutX0 = e.clientX; cutMoved = false;
-    rp.classList.add('touch');
-    try { rp.setPointerCapture(e.pointerId); } catch (err) {}
-    $('rcutFill').style.transition = 'none';
-    if (rareInfo.big) $('rstage').classList.add('rumble');
-  });
-  rp.addEventListener('pointermove', e => {
-    if (cutX0 === null || packState !== 'wait') return;
-    if (Math.abs(e.clientX - cutX0) > 8) cutMoved = true;
-    const f = x => Math.min(1, Math.max(0, (x - cutRect.left) / cutRect.width));
-    const a = f(Math.min(cutX0, e.clientX)), b = f(Math.max(cutX0, e.clientX));
-    cutA = a; setCut(a, b);
-    const now = Date.now(); if (now - cutSnd > 70) { cutSnd = now; FX.cut(); }
-    if (b - a >= 0.7) tearPack(e.clientX > cutX0 ? 1 : -1);
-  });
-  const endCut = () => {
-    if (cutX0 === null) return;
-    cutX0 = null;
-    if (packState !== 'wait') return;
-    if (!cutMoved) { autoCut(); return; }
-    $('rstage').classList.remove('rumble');
-    $('rcutFill').style.transition = 'width .25s ease-out';   // 途中でやめたら線が戻る
-    setCut(cutA, cutA);
-  };
-  rp.addEventListener('pointerup', endCut);
-  rp.addEventListener('pointercancel', endCut);
-  document.addEventListener('keydown', e => {
-    if (!$('rare').hidden && packState === 'wait' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); autoCut(); }
-  });
-})();
-function closeRare() {
-  rareTimers.forEach(clearTimeout); rareTimers = []; packState = ''; $('rare').hidden = true; $('rconf').innerHTML = ''; $('rstage').classList.remove('rumble');
-}
-$('rare').addEventListener('click', () => { if ($('rcard').classList.contains('open')) closeRare(); });
 
 $('m100').onclick = () => startGame('100', false);
 $('m300').onclick = () => startGame('300', false);
@@ -1075,8 +558,8 @@ $('p300').onclick = () => startGame('300', true);
 $('p500').onclick = () => startGame('500', true);
 $('pback').onclick = () => showPicker('main');
 $('quit').onclick = quit;
-$('again').onclick = () => { stopReveal(); closeRare(); startGame(); };
-$('home').onclick = () => goHome();
+$('again').onclick = () => { revealTimers.forEach(clearTimeout); startGame(); };
+$('home').onclick = () => { revealTimers.forEach(clearTimeout); goHome(); };
 document.addEventListener('keydown', e => {
   const k = e.key.toUpperCase();
   if (!locked && k.length === 1 && 'ABCD1234'.includes(k)) answer('ABCD1234'.indexOf(k) % 4);
@@ -1098,68 +581,6 @@ if (window.visualViewport) visualViewport.addEventListener('resize', fit);
 fit();
 setupStart();
 playMusic(SND.town);   // スタート画面の曲（ブラウザに止められたら最初のタップで流れる）
-// ===== 起動演出（カードシャッフル）。ページを開いたときに1回。タップか Enter・スペース・Esc で飛ばせる =====
-(() => {
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const el = $('boot'), st = $('start'), gcs = [...st.querySelectorAll('.gdeco .gc')];
-  if (!gcs.length) return;
-  let timers = [], on = true;
-  const at = (ms, f) => timers.push(setTimeout(f, ms));
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const T = (x, y, r, s = 1) => `translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
-  const arrive = nogc => {
-    st.classList.remove('arrive', 'nogc'); void st.offsetWidth;
-    st.classList.add('arrive'); if (nogc) st.classList.add('nogc');
-    setTimeout(() => st.classList.remove('arrive', 'nogc'), 1400);   // 残すと、あとでログイン欄が切りかわるたびに動いてしまう
-  };
-  const finish = already => {
-    if (!on) return;
-    on = false; timers.forEach(clearTimeout); timers = [];
-    st.classList.remove('hidegc');
-    if (!already) arrive(false);
-    el.classList.add('out');
-    setTimeout(() => { el.hidden = true; el.className = 'boot'; el.innerHTML = ''; }, 450);
-  };
-  st.querySelectorAll('.mbtn').forEach((b, i) => b.style.setProperty('--i', i % 6));
-  el.innerHTML = '<div class="bbg"></div>' + gcs.map(g =>
-    `<div class="bc"><div class="bf"><div class="bk"><b>★</b><small>PSA10</small></div><div class="bfr"><img src="${esc(g.querySelector('img').src)}" alt=""></div></div></div>`).join('')
-    + '<div class="bskip">タップでスキップ ▶</div>';
-  el.hidden = false;
-  st.classList.add('hidegc');
-  const cs = [...el.querySelectorAll('.bc')], mid = (cs.length - 1) / 2;
-  const set = (c, t, d) => { c.style.transitionDuration = `${d}s,.6s`; c.style.transform = t; };
-  // 1. 画面の外から飛んできて、まん中に集まる
-  cs.forEach(c => { const a = rnd(0, Math.PI * 2); c.style.transition = 'none'; c.style.transform = T(Math.cos(a) * 1100, Math.sin(a) * 900, rnd(-180, 180)); });
-  void el.offsetWidth;
-  cs.forEach((c, i) => { c.style.transition = ''; at(80 + i * 70, () => set(c, T(rnd(-6, 6), -i * 2, rnd(-8, 8)), .45)); });
-  // 2. 2回シャッフル（左右に分けて、まぜて戻す）
-  const split = () => cs.forEach((c, i) => set(c, i % 2 ? T(-140, -i, -10) : T(140, -i, 10), .2));
-  const merge = () => cs.forEach((c, i) => set(c, T(rnd(-4, 4), -i * 2, rnd(-4, 4)), .2));
-  at(950, split); at(1170, merge); at(1390, split); at(1610, merge);
-  // 3. 扇に広げる
-  at(1850, () => cs.forEach((c, i) => {
-    const k = i - mid, p = $('stage').classList.contains('portrait');
-    set(c, T(k * (p ? 80 : 150), Math.abs(k) * (p ? 16 : 14), k * (p ? 8 : 8), p ? .8 : 1), .45);
-  }));
-  // 4. 1枚ずつめくる
-  cs.forEach((c, i) => at(2350 + i * 80, () => c.classList.add('open')));
-  // 5. スタート画面の背景カードの位置へ飛んでいって、そのまま重なる
-  at(3250, () => {
-    const p = $('stage').classList.contains('portrait'), W = p ? 720 : 1280, H = p ? 1280 : 720;
-    el.classList.add('clear');
-    cs.forEach((c, i) => {
-      const g = gcs[i], w = g.offsetWidth, h = g.offsetHeight, r = parseFloat(getComputedStyle(g).getPropertyValue('--r')) || 0;
-      set(c, T(g.offsetLeft + w / 2 - W / 2, g.offsetTop + h / 2 - H / 2, r, w / 190), .6);
-      c.style.opacity = .62;
-    });
-    arrive(true);
-  });
-  at(3900, () => finish(true));
-  el.addEventListener('click', () => finish());
-  document.addEventListener('keydown', e => {
-    if (on && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) { e.preventDefault(); e.stopPropagation(); finish(); }
-  }, true);
-})();
 }
 </script>
 </body>
