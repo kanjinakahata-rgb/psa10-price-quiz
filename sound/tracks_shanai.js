@@ -4,8 +4,8 @@
 window.SOUND_SET = {
   base: document.currentScript && document.currentScript.src ? new URL('./', document.currentScript.src).href : '',
   tracks: {
-    bgm_shizuku_waltz: -13.5,   // BGMer「雫のワルツ」（ロング版 約11分）
-    bgm_sonna_bakana: -12.6,    // BGMer「そんなバカな！」（ロング版 約10分）
+    bgm_shizuku_waltz: -14.2,   // BGMer「雫のワルツ」（ロング版 約11分・96kbps に軽くした）
+    bgm_sonna_bakana: -12.8,    // BGMer「そんなバカな！」（ロング版 約10分・96kbps に軽くした）
   },
   town: 'bgm_shizuku_waltz',          // ゲーム中以外（ログイン・モード選択・ランキングなど）
   battles: ['bgm_sonna_bakana'],      // ゲーム中
