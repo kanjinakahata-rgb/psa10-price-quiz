@@ -19,12 +19,14 @@ window.SOUND_SET = {
   packed: {
     tracks: {
       bgm_bouken_jitensha: -18.2,   // じゅんいちろう「冒険は自転車で」（OpenTracks。前後の無音を切ってループしやすく・128kbps）
-      bgm_denkigai: -14.7,          // 鷹尾まさき「電気街を走る的なBGM」（OpenTracks。ループ用・128kbps）
+      bgm_match_up: -16.6,          // マイマイシ「MATCH UP!!」（OpenTracks。最後のフェードを切ってループしやすく・128kbps）
+      bgm_round_round: -16.0,       // shimtone「Round Round」（OpenTracks。ループ用・128kbps）。RUSH 中なので少しだけ大きめ
     },
     town: 'bgm_bouken_jitensha',
-    battles: ['bgm_denkigai'],
+    battles: ['bgm_match_up'],        // ゲーム中（ふつう）
+    rush: 'bgm_round_round',          // ゲーム中・5問連続（EX RUSH）から。連続が止まったら battles に戻る
     big: 'bgm_bouken_jitensha', bigStart: 0,
     victory: 'bgm_bouken_jitensha',
-    credit: '効果音：効果音ラボ ／ BGM：OpenTracks（じゅんいちろう「冒険は自転車で」・鷹尾まさき「電気街を走る的なBGM」）／ 曲や効果音のファイルを取り出して、このクイズ以外で使うことは禁止です',
+    credit: '効果音：効果音ラボ ／ BGM：OpenTracks（じゅんいちろう「冒険は自転車で」・マイマイシ「MATCH UP!!」・shimtone「Round Round」）／ 曲や効果音のファイルを取り出して、このクイズ以外で使うことは禁止です',
   },
 };
