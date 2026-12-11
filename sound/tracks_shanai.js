@@ -17,16 +17,18 @@ window.SOUND_SET = {
   click: 'click', clickDb: -24.4,     // ボタン音：効果音ラボ「決定ボタンを押す12」
   credit: '効果音：効果音ラボ ／ BGM：BGMer',
   packed: {
+    // 3曲とも、耳で聞いた大きさ（LUFS）を測って同じ大きさに揃えている（基準：冒険は自転車で）
     tracks: {
       bgm_bouken_jitensha: -18.2,   // じゅんいちろう「冒険は自転車で」（OpenTracks。前後の無音を切ってループしやすく・128kbps）
-      bgm_match_up: -16.6,          // マイマイシ「MATCH UP!!」（OpenTracks。最後のフェードを切ってループしやすく・128kbps）
-      bgm_round_round: -16.0,       // shimtone「Round Round」（OpenTracks。ループ用・128kbps）。RUSH 中なので少しだけ大きめ
+      bgm_match_up: -18.2,          // マイマイシ「MATCH UP!!」（OpenTracks。最後のフェードを切ってループしやすく・128kbps）
+      bgm_fortune_rush: -17.1,      // 北見ヒツジ「Fortune Rush!」（OpenTracks。前奏を切って「ドン」から始まるように・最後の余韻まで・128kbps）
     },
     town: 'bgm_bouken_jitensha',
     battles: ['bgm_match_up'],        // ゲーム中（ふつう）
-    rush: 'bgm_round_round',          // ゲーム中・5問連続（EX RUSH）から。連続が止まったら battles に戻る
+    rush: 'bgm_fortune_rush',          // ゲーム中・5問連続（EX RUSH）から。連続が止まったら battles に戻る
     big: 'bgm_bouken_jitensha', bigStart: 0,
+    kakuseiVol: 0.5,   // 連続正解の演出（5・10・15問）の効果音の大きさ（1＝12/11d までの大きさ。0.5 で半分＝約6dB小さい）。12/11e 以降の画面で効く
     victory: 'bgm_bouken_jitensha',
-    credit: '効果音：効果音ラボ ／ BGM：OpenTracks（じゅんいちろう「冒険は自転車で」・マイマイシ「MATCH UP!!」・shimtone「Round Round」）／ 曲や効果音のファイルを取り出して、このクイズ以外で使うことは禁止です',
+    credit: '効果音：効果音ラボ ／ BGM：OpenTracks（じゅんいちろう「冒険は自転車で」・マイマイシ「MATCH UP!!」・北見ヒツジ「Fortune Rush!」）／ 曲や効果音のファイルを取り出して、このクイズ以外で使うことは禁止です',
   },
 };
